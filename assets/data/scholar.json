@@ -1,14 +1,14 @@
 {
   "source": "Google Scholar",
   "profile_url": "https://scholar.google.com/citations?user=q1ppZrsAAAAJ&hl=en",
-  "updated": "2026-12-03",
+  "updated": "2026-12-08",
   "metrics": {
     "citations": {
-      "all": 197,
-      "since": 195
+      "all": 201,
+      "since": 199
     },
     "h_index": {
-      "all": 7,
+      "all": 8,
       "since": 7
     },
     "i10_index": {
@@ -33,9 +33,9 @@
       "cited_by": 0
     },
     {
-      "title": "CardioFM: A multimodal foundation model for joint ECG and PPG representation learning",
+      "title": "CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning",
       "authors": "M Hassanuzzaman, T Choudhary, A Gent, MV Podgoreanu, SM Agarwal, ...",
-      "venue": "Research Square, rs. 3. rs-9652631, 2026",
+      "venue": "Research Square (preprint), rs. 3. rs-9652631, 2026",
       "year": 2026,
       "cited_by": 3
     },
@@ -44,12 +44,12 @@
       "authors": "Y Yang, M Arora, R Zhang, B Abed, J Kim, T Choudhary, ...",
       "venue": "arXiv preprint arXiv:2605.10840, 2026",
       "year": 2026,
-      "cited_by": 4
+      "cited_by": 8
     },
     {
       "title": "MPT: A Comprehensive Toolbox for Deriving Cardiorespiratory Physiomarkers from Biosignals with LLM-Based Interpretation",
       "authors": "T Choudhary, M Hassanuzzaman, P Krishnan, A Ali, V Moas, ...",
-      "venue": "",
+      "venue": "Research Square (preprint), 2026",
       "year": 2026,
       "cited_by": 1
     },

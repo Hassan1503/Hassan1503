@@ -42,7 +42,7 @@ Work I led, work with ten or more citations, and work from this year, where the 
 
 1. **Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories**  
    Y Yang, M Arora, R Zhang, B Abed, J Kim, T Choudhary et al.  
-   *arXiv:2605.10840*, 2026 · [paper](https://arxiv.org/abs/2605.10840) · 4 citations
+   *arXiv:2605.10840*, 2026 · [paper](https://arxiv.org/abs/2605.10840) · 8 citations
 2. **CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning**  
    **Md Hassanuzzaman**, Tilendra Choudhary, Alasdair Gent, Mihai V. Podgoreanu, Suresh Agarwal, Vijay Krishnamoorthy, Sivasubramanium V. Bhavani, Philip Yang, Annette M. Esper, Rishikesan Kamaleswaran  
    *Research Square (preprint rs-9652631)*, 2026 · [doi:10.21203/rs.3.rs-9652631/v1](https://doi.org/10.21203/rs.3.rs-9652631/v1) · 3 citations
