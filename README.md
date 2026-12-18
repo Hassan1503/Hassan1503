@@ -42,7 +42,7 @@ Work I led, work with ten or more citations, and work from this year, where the 
 
 1. **Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories**  
    Y Yang, M Arora, R Zhang, B Abed, J Kim, T Choudhary et al.  
-   *arXiv:2605.10840*, 2026 · [paper](https://arxiv.org/abs/2605.10840) · 8 citations
+   *arXiv:2605.10840*, 2026 · [paper](https://arxiv.org/abs/2605.10840) · 9 citations
 2. **CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning**  
    **Md Hassanuzzaman**, Tilendra Choudhary, Alasdair Gent, Mihai V. Podgoreanu, Suresh Agarwal, Vijay Krishnamoorthy, Sivasubramanium V. Bhavani, Philip Yang, Annette M. Esper, Rishikesan Kamaleswaran  
    *Research Square (preprint rs-9652631)*, 2026 · [doi:10.21203/rs.3.rs-9652631/v1](https://doi.org/10.21203/rs.3.rs-9652631/v1) · 3 citations
@@ -51,7 +51,7 @@ Work I led, work with ten or more citations, and work from this year, where the 
    *IEEE Journal of Biomedical and Health Informatics*, 2026
 4. **Classification of Short-Segment Pediatric Heart Sounds Based on a Transformer-Based Convolutional Neural Network**  
    **Md Hassanuzzaman**, Samit Kumar Ghosh, Mohammad Nurul Akhtar Hasan, Mohammad Abdullah Al Mamun, Khawza Iftekhar Uddin Ahmed, Raqibul Mostafa, Ahsan Habib Khandoker  
-   *IEEE Access*, vol. 13, pp. 93852–93868, 2025 · [doi:10.1109/ACCESS.2025.3573870](https://doi.org/10.1109/ACCESS.2025.3573870) · 25 citations
+   *IEEE Access*, vol. 13, pp. 93852–93868, 2025 · [doi:10.1109/ACCESS.2025.3573870](https://doi.org/10.1109/ACCESS.2025.3573870) · 26 citations
 5. **Automated detection of pediatric congenital heart disease from phonocardiograms using deep and handcrafted feature fusion**  
    Abdul Jabbar, Ethan Grooby, Yang Yi Poh, Khawza I. Ahmad, **Md Hassanuzzaman**, Raqibul Mostafa, Ahsan Habib Khandoker, Faezeh Marzbanrad  
    *Computers in Biology and Medicine*, vol. 197, 110993, 2025 · [doi:10.1016/j.compbiomed.2025.110993](https://doi.org/10.1016/j.compbiomed.2025.110993) · [paper](https://dukespace.lib.duke.edu/server/api/core/bitstreams/d5afd6a1-4f6f-4ca8-ae68-c888842b0faf/content) · 15 citations
@@ -63,7 +63,7 @@ Work I led, work with ten or more citations, and work from this year, where the 
    *45th Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC)*, 2023 · [doi:10.1109/EMBC40787.2023.10340370](https://doi.org/10.1109/EMBC40787.2023.10340370) · 20 citations
 8. **A Deep Learning Model for Recognizing Pediatric Congenital Heart Diseases Using Phonocardiogram Signals**  
    **Md Hassanuzzaman**, Nurul Akhtar Hasan, Mohammad Abdullah Al Mamun, Khawza Iftekhar Uddin Ahmed, Ahsan Habib Khandoker, Raqibul Mostafa  
-   *Computing in Cardiology (CinC)*, vol. 50, pp. 1–4, 2023 · [doi:10.22489/CinC.2023.146](https://doi.org/10.22489/CinC.2023.146) · 4 citations
+   *Computing in Cardiology (CinC)*, vol. 50, pp. 1–4, 2023 · [doi:10.22489/CinC.2023.146](https://doi.org/10.22489/CinC.2023.146) · 3 citations
 9. **Blood Glucose Level Regression for Smartphone PPG Signals Using Machine Learning**  
    Tanvir Tazul Islam, Md. Sibbir Ahmed, **Md Hassanuzzaman**, Syed Athar Bin Amir, Tanzilur Rahman  
    *Applied Sciences*, vol. 11, no. 2, 618, 2021 · [doi:10.3390/app11020618](https://doi.org/10.3390/app11020618) · 93 citations

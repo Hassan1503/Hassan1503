@@ -1,11 +1,11 @@
 {
   "source": "Google Scholar",
   "profile_url": "https://scholar.google.com/citations?user=q1ppZrsAAAAJ&hl=en",
-  "updated": "2026-12-08",
+  "updated": "2026-12-18",
   "metrics": {
     "citations": {
-      "all": 201,
-      "since": 199
+      "all": 202,
+      "since": 200
     },
     "h_index": {
       "all": 8,
@@ -44,7 +44,7 @@
       "authors": "Y Yang, M Arora, R Zhang, B Abed, J Kim, T Choudhary, ...",
       "venue": "arXiv preprint arXiv:2605.10840, 2026",
       "year": 2026,
-      "cited_by": 8
+      "cited_by": 9
     },
     {
       "title": "MPT: A Comprehensive Toolbox for Deriving Cardiorespiratory Physiomarkers from Biosignals with LLM-Based Interpretation",
@@ -72,7 +72,7 @@
       "authors": "M Hassanuzzaman, SK Ghosh, MNA Hasan, MA Al Mamun, KI Ahmed, ...",
       "venue": "IEEE Access 13, 93852-93868, 2025",
       "year": 2025,
-      "cited_by": 25
+      "cited_by": 26
     },
     {
       "title": "Congenital Heart Disease Classification Using Phonocardiograms: A Scalable Screening Tool for Diverse Environments",
@@ -93,7 +93,7 @@
       "authors": "M Hassanuzzaman, NA Hasan, MA Al Mamun, KI Ahmed, AH Khandoker, ...",
       "venue": "2023 Computing in Cardiology (CinC) 50, 1-4, 2023",
       "year": 2023,
-      "cited_by": 4
+      "cited_by": 3
     },
     {
       "title": "Recognition of pediatric congenital heart diseases by using phonocardiogram signals and transformer-based neural networks",
