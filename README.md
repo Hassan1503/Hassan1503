@@ -42,10 +42,10 @@ Work I led, work with ten or more citations, and work from this year, where the 
 
 1. **Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories**  
    Yixuan Yang, Mehak Arora, Ryan Zhang, Baraa Abed, Junseob Kim, Tilendra Choudhary, **Md Hassanuzzaman**, Kevin Zhu, Ayman Ali, Chengkun Yang, Alasdair Edward Gent, Victor Moas, Rishikesan Kamaleswaran  
-   *arXiv:2605.10840*, 2026 · [doi:10.48550/arXiv.2605.10840](https://doi.org/10.48550/arXiv.2605.10840) · [paper](https://arxiv.org/abs/2605.10840) · 9 citations
+   *arXiv:2605.10840*, 2026 · [doi:10.48550/arXiv.2605.10840](https://doi.org/10.48550/arXiv.2605.10840) · [paper](https://arxiv.org/abs/2605.10840) · 11 citations
 2. **CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning**  
    **Md Hassanuzzaman**, Tilendra Choudhary, Alasdair Gent, Mihai V. Podgoreanu, Suresh Mitu Agarwal, Vijay Krishnamoorthy, Sivasubramanium Bhavani, Philip Yang, Annette Esper, Rishikesan Kamaleswaran  
-   *Research Square (preprint rs-9652631)*, version 2, 2026 · [doi:10.21203/rs.3.rs-9652631/v2](https://doi.org/10.21203/rs.3.rs-9652631/v2) · 3 citations
+   *Research Square (preprint rs-9652631)*, version 2, 2026 · [doi:10.21203/rs.3.rs-9652631/v2](https://doi.org/10.21203/rs.3.rs-9652631/v2) · 4 citations
 3. **MPT: A Comprehensive Toolbox for Deriving Cardiorespiratory Physiomarkers from Biosignals with LLM-Based Interpretation**  
    Tilendra Choudhary, **Md Hassanuzzaman**, Preethi Krishnan, Ayman Ali, Victor Moas, Rishikesan Kamaleswaran  
    *Research Square (preprint rs-8419239)*, 2026 · [doi:10.21203/rs.3.rs-8419239/v1](https://doi.org/10.21203/rs.3.rs-8419239/v1) · 1 citation
@@ -81,7 +81,7 @@ Work I led, work with ten or more citations, and work from this year, where the 
     *Computing in Cardiology (CinC)*, vol. 50, pp. 1–4, 2023 · [doi:10.22489/CinC.2023.146](https://doi.org/10.22489/CinC.2023.146) · 3 citations
 14. **Blood Glucose Level Regression for Smartphone PPG Signals Using Machine Learning**  
     Tanvir Tazul Islam, Md Sajid Ahmed, **Md Hassanuzzaman**, Syed Athar Bin Amir, Tanzilur Rahman  
-    *Applied Sciences*, vol. 11, no. 2, 618, 2021 · [doi:10.3390/app11020618](https://doi.org/10.3390/app11020618) · 93 citations
+    *Applied Sciences*, vol. 11, no. 2, 618, 2021 · [doi:10.3390/app11020618](https://doi.org/10.3390/app11020618) · 94 citations
 15. **An Efficient Surface Map Creation and Tracking Using Smartphone Sensors and Crowdsourcing**  
     Md. Rabiul Ali Sarker, **Md Hassanuzzaman**, Purnendu Biswas, Saikot Hossain Dadon, Tasmina Imam, Tanzilur Rahman  
     *Sensors*, vol. 21, no. 21, 6969, 2021 · [doi:10.3390/s21216969](https://doi.org/10.3390/s21216969) · 11 citations

@@ -1,23 +1,30 @@
 {
   "source": "Google Scholar",
   "profile_url": "https://scholar.google.com/citations?user=q1ppZrsAAAAJ&hl=en",
-  "updated": "2026-12-18",
+  "updated": "2026-12-24",
   "metrics": {
     "citations": {
-      "all": 202,
-      "since": 200
+      "all": 206,
+      "since": 204
     },
     "h_index": {
       "all": 8,
       "since": 7
     },
     "i10_index": {
-      "all": 6,
-      "since": 6
+      "all": 7,
+      "since": 7
     },
     "since_year": 2021
   },
   "publications": [
+    {
+      "title": "CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning",
+      "authors": "M Hassanuzzaman, T Choudhary, A Gent, MV Podgoreanu, SM Agarwal, ...",
+      "venue": "Research Square (preprint, version 2), 2026",
+      "year": 2026,
+      "cited_by": 4
+    },
     {
       "title": "Self-Supervised Representation Learning from Ventilator Waveforms: A Pilot Feasibility Study",
       "authors": "S Kobara, M Hassanuzzaman, V Krishnamoorthy, T Onuma, ...",
@@ -33,18 +40,11 @@
       "cited_by": 0
     },
     {
-      "title": "CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning",
-      "authors": "M Hassanuzzaman, T Choudhary, A Gent, MV Podgoreanu, SM Agarwal, ...",
-      "venue": "Research Square (preprint), rs. 3. rs-9652631, 2026",
-      "year": 2026,
-      "cited_by": 3
-    },
-    {
       "title": "Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories",
       "authors": "Y Yang, M Arora, R Zhang, B Abed, J Kim, T Choudhary, ...",
       "venue": "arXiv preprint arXiv:2605.10840, 2026",
       "year": 2026,
-      "cited_by": 9
+      "cited_by": 11
     },
     {
       "title": "MPT: A Comprehensive Toolbox for Deriving Cardiorespiratory Physiomarkers from Biosignals with LLM-Based Interpretation",
@@ -114,7 +114,7 @@
       "authors": "TT Islam, MS Ahmed, M Hassanuzzaman, SA Bin Amir, T Rahman",
       "venue": "Applied Sciences 11 (2), 618, 2021",
       "year": 2021,
-      "cited_by": 93
+      "cited_by": 94
     },
     {
       "title": "End to end solution for continuous monitoring and real-time analysis of vital signs from ECG signal",
