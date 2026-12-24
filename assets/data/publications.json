@@ -46,7 +46,7 @@
   },
   {
    "title": "Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories",
-   "authors": "Y Yang, M Arora, R Zhang, B Abed, J Kim, T Choudhary, ...",
+   "authors": "Yixuan Yang, Mehak Arora, Ryan Zhang, Baraa Abed, Junseob Kim, Tilendra Choudhary, Md Hassanuzzaman, Kevin Zhu, Ayman Ali, Chengkun Yang, Alasdair Edward Gent, Victor Moas, Rishikesan Kamaleswaran",
    "year": 2026,
    "cited_by": 9,
    "scholarVenue": "arXiv preprint arXiv:2605.10840, 2026",
@@ -56,7 +56,8 @@
    "topics": "foundation-models ssl ehr",
    "url": "https://arxiv.org/abs/2605.10840",
    "note": "",
-   "key": "yang2026clinjepa"
+   "key": "yang2026clinjepa",
+   "doi": "10.48550/arXiv.2605.10840"
   },
   {
    "title": "CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning",
@@ -75,11 +76,11 @@
   },
   {
    "title": "MPT: A Comprehensive Toolbox for Deriving Cardiorespiratory Physiomarkers from Biosignals with LLM-Based Interpretation",
-   "authors": "Tilendra Choudhary, Md Hassanuzzaman, Preethi Krishnan, Ayman Ali, Victor M. Moas, Rishikesan Kamaleswaran",
+   "authors": "Tilendra Choudhary, Md Hassanuzzaman, Preethi Krishnan, Ayman Ali, Victor Moas, Rishikesan Kamaleswaran",
    "year": 2026,
    "cited_by": 1,
    "scholarVenue": "",
-   "venueFull": "Preprint",
+   "venueFull": "Research Square (preprint rs-8419239)",
    "venueShort": "Preprint",
    "kind": "preprint",
    "topics": "tooling physiomarkers",
@@ -106,7 +107,7 @@
   },
   {
    "title": "MMMuLNet: Multimodal Mutual Deep learning Framework for the Pediatric Congenital Heart Disease Detection",
-   "authors": "A Jabbar, M Hassanuzzaman, KI Ahmad, R Mostafa, AH Khandoker, ...",
+   "authors": "Abdul Jabbar, Md Hassanuzzaman, Khawza I Ahmad, Raqibul Mostafa, Ahsan H. Khandoker, Faezeh Marzbanrad",
    "year": 2026,
    "cited_by": 0,
    "scholarVenue": "IEEE Journal of Biomedical and Health Informatics, 2026",
@@ -114,9 +115,10 @@
    "venueShort": "IEEE JBHI",
    "kind": "journal",
    "topics": "chd pcg multimodal",
-   "url": "",
+   "url": "https://doi.org/10.1109/JBHI.2026.3720447",
    "note": "",
-   "key": "jabbar2026mmmulnet"
+   "key": "jabbar2026mmmulnet",
+   "doi": "10.1109/JBHI.2026.3720447"
   },
   {
    "title": "Classification of Short-Segment Pediatric Heart Sounds Based on a Transformer-Based Convolutional Neural Network",

@@ -216,6 +216,7 @@ main { min-width: 0; padding-bottom: 4rem; }
   font-family: var(--mono); font-size: .68rem; color: var(--ink-3);
   text-align: center; padding: .5rem;
 }
+#scholar-stamp { white-space: nowrap; }
 
 /* ── Sections ───────────────────────────────────────────────── */
 .sec { padding: clamp(2.4rem, 5.5vw, 3.6rem) 0; border-top: 1px solid var(--rule); }

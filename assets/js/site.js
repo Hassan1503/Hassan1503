@@ -255,7 +255,8 @@
   });
 
   /* ── Google Scholar overlay ────────────────────────────────
-     assets/data/scholar.json is refreshed daily by a GitHub Action.
+     A GitHub Action tries to refresh assets/data/scholar.json every day, but
+     Google Scholar refuses most requests, so the page shows the file's date.
      When present it supersedes the numbers written into the HTML.
      Titles are matched exactly as scripts/refresh_citations.py does it, so the
      page and the README show the same counts. */
