@@ -287,8 +287,9 @@
       }
     });
 
-    items.forEach(function (li) {
-      var title = li.getAttribute('data-title') || (li.querySelector('.pub-title') || {}).textContent;
+    // A paper can stand in the publication list and in the Research timeline.
+    items.concat($$('.yr-pubs > li, .yr-papers > li')).forEach(function (li) {
+      var title = li.getAttribute('data-title') || (li.querySelector('.pub-title, .yr-title') || {}).textContent;
       var badge = li.querySelector('[data-cites]');
       var best = null, score = 0;
       // Scholar can list a preprint and its published version separately. The
@@ -299,7 +300,9 @@
         if (s > score) { score = s; best = sp.cited_by; }
       });
       if (!badge || score < 0.6) return;
-      // An uncited paper carries no badge; a "0 citations" tag is noise.
+      // An uncited paper carries no badge; a "0 citations" tag is noise. The
+      // timeline calls the latest ones "new", and that stays.
+      if (best < 1 && badge.textContent === 'new') return;
       badge.textContent = best === 1 ? '1 citation' : best + ' citations';
       badge.hidden = best < 1;
     });

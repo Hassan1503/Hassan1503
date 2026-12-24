@@ -124,134 +124,267 @@
     <!-- ══ 01 Research ══ -->
     <section id="research" class="sec reveal">
       <header class="sec-h"><span class="sec-n">01</span><h2>Research</h2></header>
-      <p class="sec-lede">My work runs along one line: from the instrument that records a
-      physiological signal, through the data it produces and the tools that make that data usable,
-      to the models trained on it. Each stage left something behind that other people can
-      use &mdash; a device, a dataset, a toolbox, a model.</p>
+      <p class="sec-lede">My work runs along one line, shown here from current to past: the models
+      I train today, the tools that make physiological data usable, the data itself, and the
+      instrument that records it. Each stage left something behind that other people can
+      use &mdash; a model, a toolbox, a dataset, a device. Three smaller projects ran alongside.</p>
 
-      <ol class="arc">
+      <!-- Newest first. A project stands under the year it started, a paper under the year it
+           came out. The lists between PAPERS markers are written by
+           scripts/build_publications.py; all other text is edited here.
+           Firefox's reader view goes by class names: without "body" on a year with a
+           project and "entry" on the project, it leaves projects out. With "body" on a
+           year that has papers only, it leaves the papers out. -->
+      <ol class="years">
         <li>
-          <p class="arc-when">2019 &mdash; 2021</p>
-          <div class="arc-body">
-            <p class="arc-stage">Device</p>
-            <h3>A wearable ECG for continuous monitoring</h3>
-            <p class="arc-where">TnR Lab, North South University</p>
-            <p>A three-lead ECG belt that streams over Wi-Fi to a server, with filtering and
-            interval analysis in MATLAB and a companion app showing the live trace and heart rate,
-            alongside atrial-fibrillation and fetal-heart-rate models. I designed the analog
-            front-end. It began as my BSc thesis, became a conference paper, and reached the final
-            of the IEEE Region&nbsp;10 Humanitarian Technology Project Competition.</p>
-            <p class="arc-links">
-              <a href="https://doi.org/10.1109/R10-HTC47129.2019.9042478" target="_blank" rel="noopener">doi:10.1109/R10-HTC47129.2019.9042478</a>
-            </p>
+          <h3 class="yr">Now</h3>
+          <div>
+            <p class="yr-now">Current work: <b>CardioFM</b> and the <b>MPT toolbox</b>.</p>
           </div>
         </li>
         <li>
-          <p class="arc-when">2022 &mdash; 2025</p>
-          <div class="arc-body">
-            <p class="arc-stage">Data</p>
-            <h3>Paediatric congenital heart disease from heart sounds</h3>
-            <p class="arc-where">BIMS Lab, United International University, with the National Heart
-            Foundation Hospital &amp; Research Institute and Bangladesh Shishu Hospital &amp; Institute</p>
-            <p>Echocardiography is costly and scarce in exactly the places where congenital heart
-            disease goes undiagnosed, so we asked whether a digital stethoscope and a deep model
-            could screen children instead. Leading a two-member clinical team, I designed the
-            collection protocol and gathered more than 3,000 simultaneous ECG and phonocardiogram
-            recordings from around 700 patients across two hospitals.</p>
-            <p>What that dataset supported: a transformer-based 1D-CNN that recognises the disease
-            from raw heart sounds (0.92 accuracy, 0.96 AUC on 484 patients); a study fixing five
-            seconds as the minimum segment length for reliable classification, using RMSSD and
-            zero-crossing rate as quality gates (93.7% on five-second segments); and, with Monash
-            University, a deep and handcrafted feature-fusion model evaluated on 751 subjects.
-            Funded by the Institute of Advanced Research, UIU.</p>
-            <p class="arc-links">
-              <a href="https://doi.org/10.1109/EMBC40787.2023.10340370" target="_blank" rel="noopener">doi:10.1109/EMBC40787.2023.10340370</a>
-              <a href="https://doi.org/10.1109/ACCESS.2025.3573870" target="_blank" rel="noopener">doi:10.1109/ACCESS.2025.3573870</a>
-              <a href="https://doi.org/10.1016/j.compbiomed.2025.110993" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2025.110993</a>
-              <a href="https://doi.org/10.22489/CinC.2023.146" target="_blank" rel="noopener">doi:10.22489/CinC.2023.146</a>
-            </p>
+          <h3 class="yr">2026</h3>
+          <div>
+            <h4 class="yr-h">Papers<span class="vh"> from 2026</span></h4>
+            <ul class="yr-pubs">
+              <!-- PAPERS year=2026 -->
+              <li><span class="yr-venue">Preprint</span> <a class="yr-title" href="https://doi.org/10.21203/rs.3.rs-9652631/v2" target="_blank" rel="noopener">CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning</a> <span class="yr-cites" data-cites>4 citations</span></li>
+              <li><span class="yr-venue">Preprint</span> <a class="yr-title" href="https://doi.org/10.21203/rs.3.rs-8419239/v1" target="_blank" rel="noopener">MPT: A Comprehensive Toolbox for Deriving Cardiorespiratory Physiomarkers from Biosignals with LLM-Based Interpretation</a> <span class="yr-cites" data-cites>1 citation</span></li>
+              <li><span class="yr-venue">Sci. Rep.</span> <a class="yr-title" href="https://doi.org/10.1038/s41598-026-52029-1" target="_blank" rel="noopener">Congenital heart disease classification using phonocardiograms: a scalable screening tool for diverse environments</a> <span class="yr-cites" data-cites>new</span></li>
+              <li><span class="yr-venue">IEEE JBHI</span> <a class="yr-title" href="https://doi.org/10.1109/JBHI.2026.3720447" target="_blank" rel="noopener">MMMuLNet: Multimodal Mutual Deep learning Framework for the Pediatric Congenital Heart Disease Detection</a> <span class="yr-cites" data-cites>new</span></li>
+              <!-- /PAPERS -->
+            </ul>
           </div>
         </li>
         <li>
-          <p class="arc-when">2024 &mdash; present</p>
-          <div class="arc-body">
-            <p class="arc-stage">Toolbox</p>
-            <h3>MPT, the Multimodal Physiology Toolbox</h3>
-            <p class="arc-where">Kamaleswaran Lab, Duke University</p>
-            <p>MPT derives cardiorespiratory physiomarkers from ECG, PPG, respiratory and arterial
-            blood-pressure waveforms. I optimised it for CPU execution and added multithreaded
-            parallel extraction, which cut feature-extraction time by about 70% on long recordings,
-            and added GPU paths for 24-hour recordings.</p>
-            <p>I also built its web application: load multimodal waveforms, process them, inspect
-            the detected fiducial points, and export a table of more than 200 physiomarkers ready
-            for model training. MPT is registered as a Duke University technology (software
-            copyright, Ref.&nbsp;T-008998, September 2025).</p>
-            <p class="arc-links">
-              <a href="https://mpt.kamaleswaran.com/" target="_blank" rel="noopener">mpt.kamaleswaran.com</a>
-              <a href="https://doi.org/10.21203/rs.3.rs-8419239/v1" target="_blank" rel="noopener">doi:10.21203/rs.3.rs-8419239/v1</a>
-            </p>
+          <h3 class="yr">2025</h3>
+          <div class="yr-body">
+            <p class="yr-h">Started</p>
+            <div class="yr-entry">
+              <h4>CardioFM, a multimodal foundation model for ECG and PPG</h4>
+              <p class="yr-say">Scored highest of six models on <b>13&nbsp;of&nbsp;20</b> clinical tasks, after
+              pretraining on <b>500,000+&nbsp;hours</b> of recordings from about 63,000 patients.</p>
+              <details class="more">
+                <summary><span class="more-shut">Read more</span><span class="more-open">Show less</span><span class="vh"> about CardioFM</span></summary>
+                <p class="yr-where">Kamaleswaran Lab, Duke University &middot; 2025&nbsp;&mdash;&nbsp;present</p>
+                <p>CardioFM is a self-supervised foundation model that learns a joint representation of
+                the electrocardiogram and the photoplethysmogram, using cross-modal attention between
+                the two signals and a vector-quantised tokeniser. It is pretrained on multi-site
+                tertiary-hospital recordings from intensive-care and perioperative settings, and evaluated
+                on independent emergency-department, surgical, intensive-care, ambulatory and laboratory
+                datasets.</p>
+                <p>The aim is one model that transfers across predictive tasks &mdash; cardiovascular
+                disease classification, physiological estimation such as heart rate and blood pressure &mdash;
+                rather than a separate architecture for each. I designed the architecture, built the
+                distributed multi-GPU training pipeline, and lead the eight-member team working on it.
+                The manuscript is under review.</p>
+                <ul class="yr-papers">
+                  <!-- PAPERS project=cardiofm -->
+                  <li><a class="yr-title" href="https://doi.org/10.21203/rs.3.rs-9652631/v2" target="_blank" rel="noopener">CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning</a> <span class="yr-from">Preprint, 2026 <span data-cites>4 citations</span></span></li>
+                  <!-- /PAPERS -->
+                </ul>
+              </details>
+            </div>
+            <h4 class="yr-h">Papers<span class="vh"> from 2025</span></h4>
+            <ul class="yr-pubs">
+              <!-- PAPERS year=2025 -->
+              <li><span class="yr-venue">IEEE Access</span> <a class="yr-title" href="https://doi.org/10.1109/ACCESS.2025.3573870" target="_blank" rel="noopener">Classification of Short-Segment Pediatric Heart Sounds Based on a Transformer-Based Convolutional Neural Network</a> <span class="yr-cites" data-cites>26 citations</span></li>
+              <li><span class="yr-venue">Comput. Biol. Med.</span> <a class="yr-title" href="https://doi.org/10.1016/j.compbiomed.2025.110993" target="_blank" rel="noopener">Automated detection of pediatric congenital heart disease from phonocardiograms using deep and handcrafted feature fusion</a> <span class="yr-cites" data-cites>15 citations</span></li>
+              <!-- /PAPERS -->
+            </ul>
           </div>
         </li>
         <li>
-          <p class="arc-when">2025 &mdash; present</p>
-          <div class="arc-body">
-            <p class="arc-stage">Model</p>
-            <h3>CardioFM, a multimodal foundation model for ECG and PPG</h3>
-            <p class="arc-where">Kamaleswaran Lab, Duke University</p>
-            <p>CardioFM is a self-supervised foundation model that learns a joint representation of
-            the electrocardiogram and the photoplethysmogram, using cross-modal attention between
-            the two signals and a vector-quantised tokeniser. It is pretrained on multi-site
-            tertiary-hospital recordings from intensive-care and perioperative settings, and evaluated
-            on independent emergency-department, surgical, intensive-care, ambulatory and laboratory
-            datasets.</p>
-            <p>The aim is one model that transfers across predictive tasks &mdash; cardiovascular
-            disease classification, physiological estimation such as heart rate and blood pressure &mdash;
-            rather than a separate architecture for each. I designed the architecture, built the
-            distributed multi-GPU training pipeline, and lead the eight-member team working on it.
-            The manuscript is under review.</p>
-            <p class="arc-links">
-              <a href="https://doi.org/10.21203/rs.3.rs-9652631/v2" target="_blank" rel="noopener">doi:10.21203/rs.3.rs-9652631/v2</a>
-            </p>
+          <h3 class="yr">2024</h3>
+          <div class="yr-body">
+            <p class="yr-h">Started</p>
+            <div class="yr-entry">
+              <h4>MPT, the Multimodal Physiology Toolbox</h4>
+              <p class="yr-say">Exports <b>200+ physiomarkers</b>, and I cut the extraction time by about
+              <b>70%</b> on long recordings.</p>
+              <details class="more">
+                <summary><span class="more-shut">Read more</span><span class="more-open">Show less</span><span class="vh"> about MPT</span></summary>
+                <p class="yr-where">Kamaleswaran Lab, Duke University &middot; 2024&nbsp;&mdash;&nbsp;present</p>
+                <p>MPT derives cardiorespiratory physiomarkers from ECG, PPG, respiratory and arterial
+                blood-pressure waveforms. I optimised it for CPU execution and added multithreaded
+                parallel extraction, which cut feature-extraction time by about 70% on long recordings,
+                and added GPU paths for 24-hour recordings.</p>
+                <p>I also built its web application: load multimodal waveforms, process them, inspect
+                the detected fiducial points, and export a table of more than 200 physiomarkers ready
+                for model training. MPT is registered as a Duke University technology (software
+                copyright, Ref.&nbsp;T-008998, September 2025).</p>
+                <ul class="yr-papers">
+                  <!-- PAPERS project=mpt -->
+                  <li><a class="yr-title" href="https://doi.org/10.21203/rs.3.rs-8419239/v1" target="_blank" rel="noopener">MPT: A Comprehensive Toolbox for Deriving Cardiorespiratory Physiomarkers from Biosignals with LLM-Based Interpretation</a> <span class="yr-from">Preprint, 2026 <span data-cites>1 citation</span></span></li>
+                  <!-- /PAPERS -->
+                </ul>
+                <p class="yr-site"><a href="https://mpt.kamaleswaran.com/" target="_blank" rel="noopener">mpt.kamaleswaran.com</a></p>
+              </details>
+            </div>
+            <div class="yr-entry is-small">
+              <h4>Skin-tone bias in skin-cancer models</h4>
+              <p class="yr-say">Disparate impact was <b>0.58</b> on imbalanced and <b>0.68</b> on balanced
+              data. The fairness threshold is 0.80.</p>
+              <details class="more">
+                <summary><span class="more-shut">Read more</span><span class="more-open">Show less</span><span class="vh"> about skin-tone bias</span></summary>
+                <p class="yr-where">Intelligent Systems Laboratory, University of Bristol, with Dr James Pope &middot; 2024</p>
+                <p>Open-source skin-cancer datasets come mostly from lighter-skinned populations. On an
+                ISIC subset carrying tone labels we trained classifiers on imbalanced and balanced data
+                and measured disparate impact by skin tone: 0.58 and 0.68, both below the 0.80 fairness
+                threshold, which suggests rebalancing alone does not remove the bias. I ran the Grad-CAM
+                analysis used to probe what the models attend to. Funded by the Jean Golding Institute.</p>
+                <ul class="yr-papers">
+                  <!-- PAPERS project=skin-tone -->
+                  <li><a class="yr-title" href="https://doi.org/10.48550/arXiv.2410.06385" target="_blank" rel="noopener">Skin Cancer Machine Learning Model Tone Bias</a> <span class="yr-from">arXiv, 2024 <span data-cites>13 citations</span></span></li>
+                  <!-- /PAPERS -->
+                </ul>
+              </details>
+            </div>
+            <h4 class="yr-h">Papers<span class="vh"> from 2024</span></h4>
+            <ul class="yr-pubs">
+              <!-- PAPERS year=2024 -->
+              <li><span class="yr-venue">arXiv</span> <a class="yr-title" href="https://doi.org/10.48550/arXiv.2410.06385" target="_blank" rel="noopener">Skin Cancer Machine Learning Model Tone Bias</a> <span class="yr-cites" data-cites>13 citations</span></li>
+              <!-- /PAPERS -->
+            </ul>
+          </div>
+        </li>
+        <li>
+          <h3 class="yr">2023</h3>
+          <div>
+            <h4 class="yr-h">Papers<span class="vh"> from 2023</span></h4>
+            <ul class="yr-pubs">
+              <!-- PAPERS year=2023 -->
+              <li><span class="yr-venue">IEEE EMBC</span> <a class="yr-title" href="https://doi.org/10.1109/EMBC40787.2023.10340370" target="_blank" rel="noopener">Recognition of Pediatric Congenital Heart Diseases by Using Phonocardiogram Signals and Transformer-Based Neural Networks</a> <span class="yr-cites" data-cites>20 citations</span></li>
+              <li><span class="yr-venue">CinC</span> <a class="yr-title" href="https://doi.org/10.22489/CinC.2023.146" target="_blank" rel="noopener">A Deep Learning Model for Recognizing Pediatric Congenital Heart Diseases Using Phonocardiogram Signals</a> <span class="yr-cites" data-cites>3 citations</span></li>
+              <!-- /PAPERS -->
+            </ul>
+          </div>
+        </li>
+        <li>
+          <h3 class="yr">2022</h3>
+          <div class="yr-body">
+            <p class="yr-h">Started</p>
+            <div class="yr-entry">
+              <h4>Paediatric congenital heart disease from heart sounds</h4>
+              <p class="yr-say">Leading a two-member clinical team, I gathered <b>3,000+ recordings</b>
+              from around 700 patients. A model built on data from 484 patients reached
+              <b>0.96&nbsp;AUC</b>.</p>
+              <details class="more">
+                <summary><span class="more-shut">Read more</span><span class="more-open">Show less</span><span class="vh"> about heart disease screening</span></summary>
+                <p class="yr-where">BIMS Lab, United International University, with the National Heart
+                Foundation Hospital &amp; Research Institute and Bangladesh Shishu Hospital &amp; Institute
+                &middot; 2022&nbsp;&mdash;&nbsp;2025</p>
+                <p>Echocardiography is costly and scarce in exactly the places where congenital heart
+                disease goes undiagnosed, so we asked whether a digital stethoscope and a deep model
+                could screen children instead. Leading a two-member clinical team, I designed the
+                collection protocol and gathered more than 3,000 simultaneous ECG and phonocardiogram
+                recordings from around 700 patients across two hospitals.</p>
+                <p>What that dataset supported: a transformer-based 1D-CNN that recognises the disease
+                from raw heart sounds (0.92 accuracy, 0.96 AUC on 484 patients); a study fixing five
+                seconds as the minimum segment length for reliable classification, using RMSSD and
+                zero-crossing rate as quality gates (93.7% on five-second segments); and, with Monash
+                University, a deep and handcrafted feature-fusion model evaluated on 751 subjects.
+                Funded by the Institute of Advanced Research, UIU.</p>
+                <ul class="yr-papers">
+                  <!-- PAPERS project=heart-disease -->
+                  <li><a class="yr-title" href="https://doi.org/10.1038/s41598-026-52029-1" target="_blank" rel="noopener">Congenital heart disease classification using phonocardiograms: a scalable screening tool for diverse environments</a> <span class="yr-from">Sci. Rep., 2026 <span data-cites hidden></span></span></li>
+                  <li><a class="yr-title" href="https://doi.org/10.1109/JBHI.2026.3720447" target="_blank" rel="noopener">MMMuLNet: Multimodal Mutual Deep learning Framework for the Pediatric Congenital Heart Disease Detection</a> <span class="yr-from">IEEE JBHI, 2026 <span data-cites hidden></span></span></li>
+                  <li><a class="yr-title" href="https://doi.org/10.1109/ACCESS.2025.3573870" target="_blank" rel="noopener">Classification of Short-Segment Pediatric Heart Sounds Based on a Transformer-Based Convolutional Neural Network</a> <span class="yr-from">IEEE Access, 2025 <span data-cites>26 citations</span></span></li>
+                  <li><a class="yr-title" href="https://doi.org/10.1016/j.compbiomed.2025.110993" target="_blank" rel="noopener">Automated detection of pediatric congenital heart disease from phonocardiograms using deep and handcrafted feature fusion</a> <span class="yr-from">Comput. Biol. Med., 2025 <span data-cites>15 citations</span></span></li>
+                  <li><a class="yr-title" href="https://doi.org/10.1109/EMBC40787.2023.10340370" target="_blank" rel="noopener">Recognition of Pediatric Congenital Heart Diseases by Using Phonocardiogram Signals and Transformer-Based Neural Networks</a> <span class="yr-from">IEEE EMBC, 2023 <span data-cites>20 citations</span></span></li>
+                  <li><a class="yr-title" href="https://doi.org/10.22489/CinC.2023.146" target="_blank" rel="noopener">A Deep Learning Model for Recognizing Pediatric Congenital Heart Diseases Using Phonocardiogram Signals</a> <span class="yr-from">CinC, 2023 <span data-cites>3 citations</span></span></li>
+                  <!-- /PAPERS -->
+                </ul>
+              </details>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h3 class="yr">2021</h3>
+          <div class="yr-body">
+            <p class="yr-h">Started</p>
+            <div class="yr-entry is-small">
+              <h4>Histology and psoriasis image segmentation</h4>
+              <p class="yr-say"><b>94%&nbsp;IoU</b> and a 97% F-score for the body and psoriatic plaques, and above
+              90% IoU for follicles and glands.</p>
+              <details class="more">
+                <summary><span class="more-shut">Read more</span><span class="more-open">Show less</span><span class="vh"> about skin image segmentation</span></summary>
+                <p class="yr-where">Lynch Lab, King&rsquo;s College London (remote) &middot; 2021&nbsp;&mdash;&nbsp;2022</p>
+                <p>Semantic segmentation of hair follicles and sebaceous and eccrine glands in skin-biopsy
+                histology with a ResNet encoder (IoU above 90%), and body and psoriatic-plaque
+                segmentation with a feature-pyramid network on an SE-ResNeXt50 encoder (IoU 94%,
+                F-score 97%).</p>
+              </details>
+            </div>
+            <h4 class="yr-h">Papers<span class="vh"> from 2021</span></h4>
+            <ul class="yr-pubs">
+              <!-- PAPERS year=2021 -->
+              <li><span class="yr-venue">Applied Sciences</span> <a class="yr-title" href="https://doi.org/10.3390/app11020618" target="_blank" rel="noopener">Blood Glucose Level Regression for Smartphone PPG Signals Using Machine Learning</a> <span class="yr-cites" data-cites>94 citations</span></li>
+              <li><span class="yr-venue">Sensors</span> <a class="yr-title" href="https://doi.org/10.3390/s21216969" target="_blank" rel="noopener">An Efficient Surface Map Creation and Tracking Using Smartphone Sensors and Crowdsourcing</a> <span class="yr-cites" data-cites>11 citations</span></li>
+              <!-- /PAPERS -->
+            </ul>
+          </div>
+        </li>
+        <li>
+          <h3 class="yr">2020</h3>
+          <div>
+            <p class="yr-now">Work on the wearable ECG and smartphone sensing continued.</p>
+          </div>
+        </li>
+        <li>
+          <h3 class="yr">2019</h3>
+          <div class="yr-body">
+            <p class="yr-h">Started</p>
+            <div class="yr-entry">
+              <h4>A wearable ECG for continuous monitoring</h4>
+              <p class="yr-say"><b>Finalist</b> in the IEEE Region&nbsp;10 Humanitarian Technology Project
+              Competition. The project grew out of my BSc thesis.</p>
+              <details class="more">
+                <summary><span class="more-shut">Read more</span><span class="more-open">Show less</span><span class="vh"> about the wearable ECG</span></summary>
+                <p class="yr-where">TnR Lab, North South University &middot; 2019&nbsp;&mdash;&nbsp;2021</p>
+                <p>A three-lead ECG belt that streams over Wi-Fi to a server, with filtering and
+                interval analysis in MATLAB and a companion app showing the live trace and heart rate,
+                alongside atrial-fibrillation and fetal-heart-rate models. I designed the analog
+                front-end. It began as my BSc thesis, became a conference paper, and reached the final
+                of the IEEE Region&nbsp;10 Humanitarian Technology Project Competition.</p>
+                <ul class="yr-papers">
+                  <!-- PAPERS project=wearable-ecg -->
+                  <li><a class="yr-title" href="https://doi.org/10.1109/R10-HTC47129.2019.9042478" target="_blank" rel="noopener">End to End Solution for Continuous Monitoring and Real-Time Analysis of Vital Signs from ECG Signal</a> <span class="yr-from">IEEE R10-HTC, 2019 <span data-cites>8 citations</span></span></li>
+                  <!-- /PAPERS -->
+                </ul>
+              </details>
+            </div>
+            <div class="yr-entry is-small">
+              <h4>Physiological sensing from a smartphone</h4>
+              <p class="yr-say">Estimated blood glucose from a fingertip video with a standard error of
+              prediction of <b>17.02&nbsp;mg/dL</b>.</p>
+              <details class="more">
+                <summary><span class="more-shut">Read more</span><span class="more-open">Show less</span><span class="vh"> about smartphone sensing</span></summary>
+                <p class="yr-where">TnR Lab, North South University &middot; 2019&nbsp;&mdash;&nbsp;2021</p>
+                <p>Blood-glucose regression from fingertip-video PPG, denoised with a Gaussian filter over
+                asymmetric least squares, reaching a standard error of prediction of 17.02&nbsp;mg/dL; and
+                a crowdsourced traveller-assistant app that builds topological maps of routes and
+                buildings from accelerometer, gyroscope, magnetometer and GPS data, where I was
+                responsible for sensor noise reduction.</p>
+                <ul class="yr-papers">
+                  <!-- PAPERS project=smartphone -->
+                  <li><a class="yr-title" href="https://doi.org/10.3390/app11020618" target="_blank" rel="noopener">Blood Glucose Level Regression for Smartphone PPG Signals Using Machine Learning</a> <span class="yr-from">Applied Sciences, 2021 <span data-cites>94 citations</span></span></li>
+                  <li><a class="yr-title" href="https://doi.org/10.3390/s21216969" target="_blank" rel="noopener">An Efficient Surface Map Creation and Tracking Using Smartphone Sensors and Crowdsourcing</a> <span class="yr-from">Sensors, 2021 <span data-cites>11 citations</span></span></li>
+                  <!-- /PAPERS -->
+                </ul>
+              </details>
+            </div>
+            <h4 class="yr-h">Papers<span class="vh"> from 2019</span></h4>
+            <ul class="yr-pubs">
+              <!-- PAPERS year=2019 -->
+              <li><span class="yr-venue">IEEE R10-HTC</span> <a class="yr-title" href="https://doi.org/10.1109/R10-HTC47129.2019.9042478" target="_blank" rel="noopener">End to End Solution for Continuous Monitoring and Real-Time Analysis of Vital Signs from ECG Signal</a> <span class="yr-cites" data-cites>8 citations</span></li>
+              <!-- /PAPERS -->
+            </ul>
           </div>
         </li>
       </ol>
-
-      <h3 class="sub-h">Alongside</h3>
-      <ol class="threads">
-        <li>
-          <h3>Skin-tone bias in skin-cancer models</h3>
-          <p class="arc-where">Intelligent Systems Laboratory, University of Bristol, with Dr James Pope &middot; 2024</p>
-          <p>Open-source skin-cancer datasets come mostly from lighter-skinned populations. On an
-          ISIC subset carrying tone labels we trained classifiers on imbalanced and balanced data
-          and measured disparate impact by skin tone: 0.58 and 0.68, both below the 0.80 fairness
-          threshold, which suggests rebalancing alone does not remove the bias. I ran the Grad-CAM
-          analysis used to probe what the models attend to. Funded by the Jean Golding Institute.</p>
-          <p class="arc-links">
-            <a href="https://doi.org/10.48550/arXiv.2410.06385" target="_blank" rel="noopener">doi:10.48550/arXiv.2410.06385</a>
-          </p>
-        </li>
-        <li>
-          <h3>Histology and psoriasis image segmentation</h3>
-          <p class="arc-where">Lynch Lab, King&rsquo;s College London (remote) &middot; 2021 &mdash; 2022</p>
-          <p>Semantic segmentation of hair follicles and sebaceous and eccrine glands in skin-biopsy
-          histology with a ResNet encoder (IoU above 90%), and body and psoriatic-plaque
-          segmentation with a feature-pyramid network on an SE-ResNeXt50 encoder (IoU 94%,
-          F-score 97%).</p>
-        </li>
-        <li>
-          <h3>Physiological sensing from a smartphone</h3>
-          <p class="arc-where">TnR Lab, North South University &middot; 2019 &mdash; 2021</p>
-          <p>Blood-glucose regression from fingertip-video PPG, denoised with a Gaussian filter over
-          asymmetric least squares, reaching a standard error of prediction of 17.02&nbsp;mg/dL; and
-          a crowdsourced traveller-assistant app that builds topological maps of routes and
-          buildings from accelerometer, gyroscope, magnetometer and GPS data, where I was
-          responsible for sensor noise reduction.</p>
-          <p class="arc-links">
-            <a href="https://doi.org/10.3390/app11020618" target="_blank" rel="noopener">doi:10.3390/app11020618</a>
-            <a href="https://doi.org/10.3390/s21216969" target="_blank" rel="noopener">doi:10.3390/s21216969</a>
-          </p>
-        </li>
-      </ol>
+      <p class="yr-note">The timeline shows the papers from these seven projects. The full list is
+      under <a href="#publications">Publications</a>.</p>
     </section>
 
     <!-- ══ Metrics ══ -->
