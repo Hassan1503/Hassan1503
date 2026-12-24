@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the publication list markup in index.html from
-assets/data/publications.json.
+"""Generate the publication list markup in index.html, and the paper lists of
+the Research timeline, from assets/data/publications.json.
 
-The list is written into the HTML rather than rendered client-side so the
+The lists are written into the HTML rather than rendered client-side so the
 page is complete without JavaScript and indexable by search engines. Run
 after editing the data:  python3 scripts/build_publications.py
 """
@@ -164,11 +164,58 @@ def render(p: dict, index: int) -> str:
         </li>"""
 
 
+# The timeline in the Research section shows the papers of its projects twice:
+# under the year they came out, and in the text of the project they belong to
+# ("project" in publications.json). Each list sits between markers that name it:
+#   <!-- PAPERS year=2025 --> ... <!-- /PAPERS -->
+#   <!-- PAPERS project=mpt --> ... <!-- /PAPERS -->
+PAPERS = re.compile(r"([ \t]*)<!-- PAPERS (year|project)=(\S+) -->.*?<!-- /PAPERS -->", re.S)
+
+
+def timeline_item(p: dict, field: str, newest: int) -> str:
+    cited = p["cited_by"] or 0
+    count = "1 citation" if cited == 1 else "%d citations" % cited
+    venue = html.escape(p["venueShort"] or p["venueFull"])
+    url = "https://doi.org/" + p["doi"] if p.get("doi") else p.get("url")
+    title = html.escape(p["title"])
+    title = ('<a class="yr-title" href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(url), title)
+             if url else '<span class="yr-title">%s</span>' % title)
+    if field == "project":
+        return ('<li>%s <span class="yr-from">%s, %d <span data-cites%s>%s</span></span></li>'
+                % (title, venue, p["year"], "" if cited else " hidden", count if cited else ""))
+    # A paper of the latest year is new; an older one without citations says nothing.
+    if not cited:
+        count = "new" if p["year"] == newest else ""
+    return ('<li><span class="yr-venue">%s</span> %s <span class="yr-cites" data-cites>%s</span></li>'
+            % (venue, title, count))
+
+
+def fill_timeline(page: str, pubs: list) -> str:
+    """Write the timeline's paper lists: newest first, then most cited."""
+    papers = sorted((p for p in pubs if p.get("project")),
+                    key=lambda p: (-(p["year"] or 0), -(p["cited_by"] or 0)))
+    newest = max(p["year"] for p in pubs if p["year"])
+    # A paper with no place to go, or a list with no paper, must not pass unnoticed.
+    places = sorted((m.group(2), m.group(3)) for m in PAPERS.finditer(page))
+    wanted = sorted({(f, str(p[f])) for p in papers for f in ("year", "project")})
+    if places != wanted:
+        sys.exit("index.html: the PAPERS markers of the Research timeline should be\n  %s\nbut are\n  %s"
+                 % tuple(", ".join("%s=%s" % x for x in xs) for xs in (wanted, places)))
+
+    def fill(m):
+        indent, field, value = m.group(1), m.group(2), m.group(3)
+        items = [timeline_item(p, field, newest) for p in papers if str(p[field]) == value]
+        return "\n".join(indent + line for line in
+                         ["<!-- PAPERS %s=%s -->" % (field, value)] + items + ["<!-- /PAPERS -->"])
+
+    return PAPERS.sub(fill, page)
+
+
 def main() -> int:
     data = json.loads(DATA.read_text())
     pubs = data["publications"]
     markup = "\n".join(render(p, i) for i, p in enumerate(pubs))
-    page = PAGE.read_text()
+    page = fill_timeline(PAGE.read_text(), pubs)
     if START not in page or END not in page:
         print("markers %s / %s not found in index.html" % (START, END), file=sys.stderr)
         return 1
