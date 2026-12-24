@@ -55,31 +55,34 @@ Work I led, work with ten or more citations, and work from this year, where the 
 5. **Congenital heart disease classification using phonocardiograms: a scalable screening tool for diverse environments**  
    Abdul Jabbar, Ethan Grooby, Jack Crozier, Alexander Gallon, Vivian Pham, Khawza I. Ahmad, **Md Hassanuzzaman**, Raqibul Mostafa, Ahsan H. Khandoker, Faezeh Marzbanrad  
    *Scientific Reports*, vol. 16, 29088, 2026 · [doi:10.1038/s41598-026-52029-1](https://doi.org/10.1038/s41598-026-52029-1)
-6. **MMMuLNet: Multimodal Mutual Deep learning Framework for the Pediatric Congenital Heart Disease Detection**  
+6. **Self-Supervised Representation Learning from Ventilator Waveforms: A Pilot Feasibility Study**  
+   Seibi Kobara, **Md Hassanuzzaman**, Vijay Krishnamoorthy, Tetsu Onuma, Mihai V. Podgoreanu, Krista L. Haines, Suresh M. Agarwal, Rishikesan Kamaleswaran  
+   *Research Square (preprint rs-11325296)*, 2026 · [doi:10.21203/rs.3.rs-11325296/v1](https://doi.org/10.21203/rs.3.rs-11325296/v1)
+7. **MMMuLNet: Multimodal Mutual Deep learning Framework for the Pediatric Congenital Heart Disease Detection**  
    A Jabbar, **M Hassanuzzaman**, KI Ahmad, R Mostafa, AH Khandoker et al.  
    *IEEE Journal of Biomedical and Health Informatics*, 2026
-7. **Classification of Short-Segment Pediatric Heart Sounds Based on a Transformer-Based Convolutional Neural Network**  
+8. **Classification of Short-Segment Pediatric Heart Sounds Based on a Transformer-Based Convolutional Neural Network**  
    **Md Hassanuzzaman**, Samit Kumar Ghosh, Mohammad Nurul Akhtar Hasan, Mohammad Abdullah Al Mamun, Khawza Iftekhar Uddin Ahmed, Raqibul Mostafa, Ahsan Habib Khandoker  
    *IEEE Access*, vol. 13, pp. 93852–93868, 2025 · [doi:10.1109/ACCESS.2025.3573870](https://doi.org/10.1109/ACCESS.2025.3573870) · 26 citations
-8. **Automated detection of pediatric congenital heart disease from phonocardiograms using deep and handcrafted feature fusion**  
+9. **Automated detection of pediatric congenital heart disease from phonocardiograms using deep and handcrafted feature fusion**  
    Abdul Jabbar, Ethan Grooby, Yang Yi Poh, Khawza I. Ahmad, **Md Hassanuzzaman**, Raqibul Mostafa, Ahsan Habib Khandoker, Faezeh Marzbanrad  
    *Computers in Biology and Medicine*, vol. 197, 110993, 2025 · [doi:10.1016/j.compbiomed.2025.110993](https://doi.org/10.1016/j.compbiomed.2025.110993) · [paper](https://dukespace.lib.duke.edu/server/api/core/bitstreams/d5afd6a1-4f6f-4ca8-ae68-c888842b0faf/content) · 15 citations
-9. **Skin Cancer Machine Learning Model Tone Bias**  
-   James Pope, **Md Hassanuzzaman**, William Chapman, Huw Day, Mingmar Sherpa, Omar Emara, Nirmala Adhikari, Ayush Joshi  
-   *arXiv:2410.06385*, 2024 · [doi:10.48550/arXiv.2410.06385](https://doi.org/10.48550/arXiv.2410.06385) · [paper](https://arxiv.org/abs/2410.06385) · 13 citations
-10. **Recognition of Pediatric Congenital Heart Diseases by Using Phonocardiogram Signals and Transformer-Based Neural Networks**  
+10. **Skin Cancer Machine Learning Model Tone Bias**  
+    James Pope, **Md Hassanuzzaman**, William Chapman, Huw Day, Mingmar Sherpa, Omar Emara, Nirmala Adhikari, Ayush Joshi  
+    *arXiv:2410.06385*, 2024 · [doi:10.48550/arXiv.2410.06385](https://doi.org/10.48550/arXiv.2410.06385) · [paper](https://arxiv.org/abs/2410.06385) · 13 citations
+11. **Recognition of Pediatric Congenital Heart Diseases by Using Phonocardiogram Signals and Transformer-Based Neural Networks**  
     **Md Hassanuzzaman**, Nurul Akhtar Hasan, Mohammad Abdullah Al Mamun, Mohanad Alkhodari, Khawza Iftekhar Uddin Ahmed, Ahsan Habib Khandoker, Raqibul Mostafa  
     *45th Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC)*, 2023 · [doi:10.1109/EMBC40787.2023.10340370](https://doi.org/10.1109/EMBC40787.2023.10340370) · 20 citations
-11. **A Deep Learning Model for Recognizing Pediatric Congenital Heart Diseases Using Phonocardiogram Signals**  
+12. **A Deep Learning Model for Recognizing Pediatric Congenital Heart Diseases Using Phonocardiogram Signals**  
     **Md Hassanuzzaman**, Nurul Akhtar Hasan, Mohammad Abdullah Al Mamun, Khawza Iftekhar Uddin Ahmed, Ahsan Habib Khandoker, Raqibul Mostafa  
     *Computing in Cardiology (CinC)*, vol. 50, pp. 1–4, 2023 · [doi:10.22489/CinC.2023.146](https://doi.org/10.22489/CinC.2023.146) · 3 citations
-12. **Blood Glucose Level Regression for Smartphone PPG Signals Using Machine Learning**  
-    Tanvir Tazul Islam, Md. Sibbir Ahmed, **Md Hassanuzzaman**, Syed Athar Bin Amir, Tanzilur Rahman  
+13. **Blood Glucose Level Regression for Smartphone PPG Signals Using Machine Learning**  
+    Tanvir Tazul Islam, Md Sajid Ahmed, **Md Hassanuzzaman**, Syed Athar Bin Amir, Tanzilur Rahman  
     *Applied Sciences*, vol. 11, no. 2, 618, 2021 · [doi:10.3390/app11020618](https://doi.org/10.3390/app11020618) · 93 citations
-13. **An Efficient Surface Map Creation and Tracking Using Smartphone Sensors and Crowdsourcing**  
+14. **An Efficient Surface Map Creation and Tracking Using Smartphone Sensors and Crowdsourcing**  
     Md. Rabiul Ali Sarker, **Md Hassanuzzaman**, Purnendu Biswas, Saikot Hossain Dadon, Tasmina Imam, Tanzilur Rahman  
     *Sensors*, vol. 21, no. 21, 6969, 2021 · [doi:10.3390/s21216969](https://doi.org/10.3390/s21216969) · 11 citations
-14. **End to End Solution for Continuous Monitoring and Real-Time Analysis of Vital Signs from ECG Signal**  
+15. **End to End Solution for Continuous Monitoring and Real-Time Analysis of Vital Signs from ECG Signal**  
     **Md Hassanuzzaman**, Purnendu Biswas, Tanzilur Rahman  
     *IEEE R10 Humanitarian Technology Conference (R10-HTC)*, pp. 55–60, 2019 · [doi:10.1109/R10-HTC47129.2019.9042478](https://doi.org/10.1109/R10-HTC47129.2019.9042478) · 8 citations
 <!-- PUBS:END -->

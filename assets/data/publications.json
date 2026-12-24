@@ -91,17 +91,18 @@
   },
   {
    "title": "Self-Supervised Representation Learning from Ventilator Waveforms: A Pilot Feasibility Study",
-   "authors": "S Kobara, M Hassanuzzaman, V Krishnamoorthy, T Onuma, ...",
+   "authors": "Seibi Kobara, Md Hassanuzzaman, Vijay Krishnamoorthy, Tetsu Onuma, Mihai V. Podgoreanu, Krista L. Haines, Suresh M. Agarwal, Rishikesan Kamaleswaran",
    "year": 2026,
    "cited_by": 0,
    "scholarVenue": "",
-   "venueFull": "Preprint",
+   "venueFull": "Research Square (preprint rs-11325296)",
    "venueShort": "Preprint",
    "kind": "preprint",
    "topics": "ssl critical-care",
-   "url": "",
+   "url": "https://doi.org/10.21203/rs.3.rs-11325296/v1",
    "note": "",
-   "key": "kobara2026ventilator"
+   "key": "kobara2026ventilator",
+   "doi": "10.21203/rs.3.rs-11325296/v1"
   },
   {
    "title": "MMMuLNet: Multimodal Mutual Deep learning Framework for the Pediatric Congenital Heart Disease Detection",
@@ -209,7 +210,7 @@
   },
   {
    "title": "Blood Glucose Level Regression for Smartphone PPG Signals Using Machine Learning",
-   "authors": "Tanvir Tazul Islam, Md. Sibbir Ahmed, Md Hassanuzzaman, Syed Athar Bin Amir, Tanzilur Rahman",
+   "authors": "Tanvir Tazul Islam, Md Sajid Ahmed, Md Hassanuzzaman, Syed Athar Bin Amir, Tanzilur Rahman",
    "year": 2021,
    "cited_by": 93,
    "scholarVenue": "Applied Sciences 11 (2), 618, 2021",
