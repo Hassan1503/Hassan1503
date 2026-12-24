@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: scholar-${{ github.ref }}
@@ -51,6 +52,7 @@ jobs:
       - name: Mirror the headline metrics into the page and the profile
         run: python3 scripts/sync_metrics.py
       - name: Commit updated data
+        id: commit
         run: |
           # Covers both a new file and a modified one; empty means nothing to do
           # (unchanged data, or the fetch was refused and wrote nothing).
@@ -63,3 +65,14 @@ jobs:
           git add assets/data index.html README.md
           git commit -m "Update Google Scholar metrics"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      # The site is published from main. GitHub's docs say a push made with
+      # this workflow's token may not start a Pages build, so ask for one.
+      # Only on main, and only when a commit was pushed above.
+      - name: Request a Pages build
+        if: github.ref == 'refs/heads/main' && steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" \
+            || echo "::warning::Pages build request failed; the site may show older numbers until the next push to main"
