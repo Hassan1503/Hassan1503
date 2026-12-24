@@ -132,18 +132,19 @@
       <!-- Newest first. A project stands under the year it started, a paper under the year it
            came out. The lists between PAPERS markers are written by
            scripts/build_publications.py; all other text is edited here.
-           "body" and "entry" in the class names matter: without such words Firefox's
-           reader view leaves whole projects out. -->
+           Firefox's reader view goes by class names: without "body" on a year with a
+           project and "entry" on the project, it leaves projects out. With "body" on a
+           year that has papers only, it leaves the papers out. -->
       <ol class="years">
         <li>
           <h3 class="yr">Now</h3>
-          <div class="yr-body">
+          <div>
             <p class="yr-now">Current work: <b>CardioFM</b> and the <b>MPT toolbox</b>.</p>
           </div>
         </li>
         <li>
           <h3 class="yr">2026</h3>
-          <div class="yr-body">
+          <div>
             <h4 class="yr-h">Papers<span class="vh"> from 2026</span></h4>
             <ul class="yr-pubs">
               <!-- PAPERS year=2026 -->
@@ -249,7 +250,7 @@
         </li>
         <li>
           <h3 class="yr">2023</h3>
-          <div class="yr-body">
+          <div>
             <h4 class="yr-h">Papers<span class="vh"> from 2023</span></h4>
             <ul class="yr-pubs">
               <!-- PAPERS year=2023 -->
@@ -326,7 +327,7 @@
         </li>
         <li>
           <h3 class="yr">2020</h3>
-          <div class="yr-body">
+          <div>
             <p class="yr-now">Work on the wearable ECG and smartphone sensing continued.</p>
           </div>
         </li>
