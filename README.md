@@ -8,10 +8,10 @@ Machine learning for physiological signals — [Kamaleswaran Lab](https://www.ka
 ---
 
 I build methods that turn raw physiological recordings into reliable clinical decisions. My thesis
-develops automated screening for **congenital heart disease** from heart sounds, designed to hold up
-on inexpensive stethoscopes in settings where echocardiography is out of reach. Alongside it I work
-on **multimodal foundation models** that learn shared representations across ECG, PPG and other
-clinical signals.
+develops **multimodal foundation models** that learn shared representations across ECG, PPG and other
+clinical signals, so that one pretrained model can serve many clinical prediction tasks. I have also
+developed automated screening for **congenital heart disease** from heart sounds, designed to hold up
+on inexpensive stethoscopes in settings where echocardiography is out of reach.
 
 I am advised by [Dr. Rishikesan Kamaleswaran](https://scholars.duke.edu/person/rishikesan.kamaleswaran)
 and supported by an ECE Departmental Fellowship. Before Duke I read for an MSc in Digital Health at
