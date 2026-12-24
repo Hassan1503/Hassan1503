@@ -1,6 +1,20 @@
 {
  "publications": [
   {
+   "title": "Review on Foundation Models for Medical Time Series: Trends, Advances, Challenges, and Future Directions",
+   "authors": "Md Hassanuzzaman et al.",
+   "year": 2026,
+   "cited_by": 0,
+   "scholarVenue": "",
+   "venueFull": "Artificial Intelligence Review, accepted",
+   "venueShort": "Artif. Intell. Rev.",
+   "kind": "journal",
+   "topics": "foundation-models",
+   "url": "",
+   "note": "",
+   "key": "hassanuzzaman2026review"
+  },
+  {
    "title": "Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories",
    "authors": "Y Yang, M Arora, R Zhang, B Abed, J Kim, T Choudhary, ...",
    "year": 2026,
@@ -42,7 +56,8 @@
    "url": "https://doi.org/10.21203/rs.3.rs-8419239/v1",
    "note": "",
    "key": "choudhary2026mpt",
-   "doi": "10.21203/rs.3.rs-8419239/v1"
+   "doi": "10.21203/rs.3.rs-8419239/v1",
+   "site": "https://mpt.kamaleswaran.com/"
   },
   {
    "title": "Self-Supervised Representation Learning from Ventilator Waveforms: A Pilot Feasibility Study",

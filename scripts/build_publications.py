@@ -42,6 +42,7 @@ VOLUME = re.compile(r"\bvol\.\s*([0-9]+)", re.I)
 NUMBER = re.compile(r"\bno\.\s*([0-9]+)", re.I)
 PAGES = re.compile(r"\bpp?\.\s*([0-9]+(?:\s*[\u2013\u2014-]\s*[0-9]+)?)", re.I)
 ARXIV = re.compile(r"\barXiv:\s*([0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?)", re.I)
+TRUNCATED = re.compile(r",?\s*(?:\.\.\.|\u2026|\bet al\.?)\s*$")
 
 
 def tex(value: str) -> str:
@@ -49,12 +50,11 @@ def tex(value: str) -> str:
 
 
 def bib_authors(raw: str) -> str:
-    """Scholar truncates long author lists with an ellipsis. BibTeX's word for
-    "and the rest" is the literal `others`; dropping the ellipsis instead would
-    present a partial list as though it were complete."""
-    text = raw.strip()
-    truncated = bool(re.search(r"(\.\.\.|\u2026)\s*$", text))
-    text = re.sub(r",?\s*(\.\.\.|\u2026)\s*$", "", text)
+    """Scholar truncates long author lists with an ellipsis, and a list entered
+    by hand may end in "et al." BibTeX's word for "and the rest" is the literal
+    `others`; dropping the ending instead would present a partial list as though
+    it were complete."""
+    text, truncated = TRUNCATED.subn("", raw.strip())
     names = [tex(a.strip()) for a in text.split(",") if a.strip()]
     if truncated:
         names.append("others")
@@ -136,6 +136,9 @@ def render(p: dict, index: int) -> str:
         label = "arXiv" if "arxiv.org" in url else ("PDF" if url.endswith("content") else "Link")
         parts.append('<a class="pub-link" href="%s" target="_blank" rel="noopener">%s&nbsp;↗</a>'
                      % (html.escape(url), label))
+    if p.get("site"):
+        parts.append('<a class="pub-link" href="%s" target="_blank" rel="noopener">Website&nbsp;↗</a>'
+                     % html.escape(p["site"]))
     links = "\n              ".join(parts)
 
     note = ('<p class="pub-note">%s</p>' % html.escape(p["note"])) if p.get("note") else ""
@@ -176,6 +179,10 @@ def main() -> int:
         count=1,
         flags=re.S,
     )
+    # The count above the list is static text for visitors without JavaScript;
+    # site.js recomputes it for everyone else.
+    new = re.sub(r'(id="pub-count"[^>]*>)\d+ publications',
+                 lambda m: "%s%d publications" % (m.group(1), len(pubs)), new, count=1)
     PAGE.write_text(new)
     print("wrote %d publications into index.html" % len(pubs))
     return 0
