@@ -1,4 +1,4 @@
-/* Site behaviour: theme, navigation, scroll-spy, publication filtering,
+/* Site behaviour: theme, scroll-spy, publication filtering,
    BibTeX copy, and the Google Scholar metric overlay.
    Vanilla JS, no dependencies, progressive — the page is complete without it. */
 (function () {
@@ -38,38 +38,6 @@
     };
     if (os.addEventListener) os.addEventListener('change', follow);
     else if (os.addListener) os.addListener(follow);
-  }
-
-  /* ── Mobile navigation ─────────────────────────────────── */
-  var bar = $('.topbar'), nav = $('#nav'), navToggle = $('#nav-toggle');
-  if (bar && nav && navToggle) {
-    var menuOpen = function () { return nav.classList.contains('is-open'); };
-    var setMenu = function (open) {
-      nav.classList.toggle('is-open', open);
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (!open) return;
-      // The bar is taller than usual when large text wraps it onto two lines.
-      nav.style.setProperty('--bar', bar.clientHeight + 'px');
-      nav.scrollTop = 0;
-    };
-    navToggle.addEventListener('click', function () { setMenu(!menuOpen()); });
-    // The menu covers part of the page, so following a link, tapping or tabbing
-    // outside the bar, and Escape all close it.
-    bar.addEventListener('click', function (e) {
-      if (menuOpen() && e.target.closest('a')) setMenu(false);
-    });
-    // Not click: iPhones may not send one for a tap on plain text.
-    document.addEventListener('pointerdown', function (e) {
-      if (menuOpen() && !bar.contains(e.target)) setMenu(false);
-    });
-    bar.addEventListener('focusout', function (e) {
-      if (menuOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) setMenu(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || !menuOpen()) return;
-      setMenu(false);
-      navToggle.focus();
-    });
   }
 
   /* ── Scroll-spy over the section index ─────────────────── */
