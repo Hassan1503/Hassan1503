@@ -175,7 +175,7 @@ PAPERS = re.compile(r"([ \t]*)<!-- PAPERS (year|project)=(\S+) -->.*?<!-- /PAPER
 def timeline_item(p: dict, field: str, newest: int) -> str:
     cited = p["cited_by"] or 0
     count = "1 citation" if cited == 1 else "%d citations" % cited
-    venue = html.escape(p["venueShort"] or p["venueFull"])
+    venue = html.escape(p.get("venueShort") or p["venueFull"])
     url = "https://doi.org/" + p["doi"] if p.get("doi") else p.get("url")
     title = html.escape(p["title"])
     title = ('<a class="yr-title" href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(url), title)
