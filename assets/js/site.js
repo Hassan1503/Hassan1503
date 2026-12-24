@@ -80,7 +80,9 @@
     var landing = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     var followed = -1;       // the link last followed, for as long as it applies
     var arrivedAt = 0;       // the scroll position where it put the page
-    var jumping = false, jumpTimer = 0, jumpBy = 0, spyQueued = false;
+    var jumping = false;     // the page is still on its way there
+    var byHand = false;      // and the visitor is scrolling or pressing keys too
+    var jumpTimer = 0, jumpBy = 0, spyQueued = false;
 
     var pageEnd = function () { return document.documentElement.scrollHeight - window.innerHeight; };
     var landingOf = function (s) { return s.getBoundingClientRect().top + window.pageYOffset - landing; };
@@ -106,12 +108,12 @@
     };
     var update = function () {
       spyQueued = false;
-      if (jumping) return;
-      // A followed link keeps the highlight until the position agrees with it,
-      // or the visitor has scrolled well past it.
+      if (jumping && !byHand) return;
       var here = sectionHere();
-      if (here <= followed || window.pageYOffset > arrivedAt + 100) followed = -1;
-      mark(followed < 0 ? here : followed);
+      // On arrival a followed link keeps the highlight until the position agrees
+      // with it, or the visitor has scrolled well past it.
+      if (!jumping && (here <= followed || window.pageYOffset > arrivedAt + 100)) followed = -1;
+      mark(jumping || followed < 0 ? here : followed);
     };
     var atFollowed = function () {
       return Math.abs(Math.min(landingOf(spied[followed]), pageEnd()) - window.pageYOffset) < 16;
@@ -131,6 +133,7 @@
     var jump = function (hash) {
       followed = spyIds.indexOf(hash);
       jumping = followed >= 0 && !atFollowed();
+      byHand = false;
       jumpBy = Date.now() + 3000;      // longer than any jump takes
       if (jumping) arriveIn(1000);     // time for the page to start moving
       else arrive();
@@ -146,19 +149,17 @@
     });
     ['scroll', 'resize'].forEach(function (t) {
       window.addEventListener(t, function () {
-        if (jumping) {
-          if (atFollowed()) arrive();
-          else arriveIn(400);          // stopped short, unless it scrolls again
-          return;
-        }
+        if (jumping && atFollowed()) arrive();
+        else if (jumping) arriveIn(400);     // stopped short, unless it scrolls again
         if (spyQueued) return;
         spyQueued = true;
         window.requestAnimationFrame(update);
       }, { passive: true });
     });
-    // Scrolling by hand takes over from a jump that is still under way.
+    // These may or may not stop a jump that is under way. Follow the position
+    // until the page comes to rest, there or somewhere else.
     ['wheel', 'touchmove', 'keydown'].forEach(function (t) {
-      window.addEventListener(t, function () { if (jumping) arrive(); }, { passive: true });
+      window.addEventListener(t, function () { byHand = jumping; }, { passive: true });
     });
     jump(window.location.hash);
   }
@@ -255,21 +256,12 @@
 
   /* ── Google Scholar overlay ────────────────────────────────
      assets/data/scholar.json is refreshed daily by a GitHub Action.
-     When present it supersedes the numbers written into the HTML. */
-  function norm(s) {
-    return String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-  }
+     When present it supersedes the numbers written into the HTML.
+     Titles are matched exactly as scripts/refresh_citations.py does it, so the
+     page and the README show the same counts. */
   function tokens(s) {
-    var EXPAND = { chd: 'congenital heart disease', pcg: 'phonocardiogram', ecg: 'electrocardiogram' };
-    var STOP = { a:1, an:1, and:1, the:1, of:1, for:1, from:1, by:1, in:1, on:1, to:1, using:1, with:1, via:1, based:1 };
-    var out = {};
-    norm(s).split(' ').forEach(function (w) {
-      (EXPAND[w] ? EXPAND[w].split(' ') : [w]).forEach(function (x) {
-        if (!x || STOP[x]) return;
-        if (x.length > 3 && x.slice(-1) === 's') x = x.slice(0, -1);
-        out[x] = 1;
-      });
-    });
+    var out = Object.create(null);
+    String(s || '').toLowerCase().split(/[^a-z0-9]+/).forEach(function (w) { if (w) out[w] = 1; });
     return out;
   }
   function similarity(a, b) {
@@ -294,26 +286,21 @@
       }
     });
 
-    var matched = [];      // the closest match so far for each paper on the page
-    (data.publications || []).forEach(function (sp) {
-      if (typeof sp.cited_by !== 'number') return;
-      var best = -1, score = 0;
-      items.forEach(function (li, i) {
-        var t = li.getAttribute('data-title') || (li.querySelector('.pub-title') || {}).textContent;
-        var s = similarity(t, sp.title);
-        if (s > score) { score = s; best = i; }
-      });
+    items.forEach(function (li) {
+      var title = li.getAttribute('data-title') || (li.querySelector('.pub-title') || {}).textContent;
+      var badge = li.querySelector('[data-cites]');
+      var best = null, score = 0;
       // Scholar can list a preprint and its published version separately. The
-      // first of the closest titles counts, as in scripts/refresh_citations.py.
-      if (score >= 0.6 && score > (matched[best] || 0)) {
-        matched[best] = score;
-        var badge = items[best].querySelector('[data-cites]');
-        if (badge) {
-          // An uncited paper carries no badge; a "0 citations" tag is noise.
-          badge.textContent = sp.cited_by === 1 ? '1 citation' : sp.cited_by + ' citations';
-          badge.hidden = sp.cited_by < 1;
-        }
-      }
+      // closest title counts, or the first of equals.
+      (data.publications || []).forEach(function (sp) {
+        if (typeof sp.cited_by !== 'number') return;
+        var s = similarity(title, sp.title);
+        if (s > score) { score = s; best = sp.cited_by; }
+      });
+      if (!badge || score < 0.6) return;
+      // An uncited paper carries no badge; a "0 citations" tag is noise.
+      badge.textContent = best === 1 ? '1 citation' : best + ' citations';
+      badge.hidden = best < 1;
     });
 
     var stamp = $('#scholar-stamp');
