@@ -158,7 +158,7 @@ main { min-width: 0; padding-bottom: 4rem; }
 }
 .masthead h1 {
   font-family: var(--serif); font-weight: 500;
-  font-size: clamp(2.3rem, 7.2vw, 4.6rem); line-height: 1.02;
+  font-size: clamp(min(2.3rem, 11.5vw), 7.2vw, 4.6rem); line-height: 1.02;
   letter-spacing: -.027em; margin-bottom: .55rem;
 }
 .role {
@@ -216,6 +216,7 @@ main { min-width: 0; padding-bottom: 4rem; }
   font-family: var(--mono); font-size: .68rem; color: var(--ink-3);
   text-align: center; padding: .5rem;
 }
+#scholar-stamp { white-space: nowrap; }
 
 /* ── Sections ───────────────────────────────────────────────── */
 .sec { padding: clamp(2.4rem, 5.5vw, 3.6rem) 0; border-top: 1px solid var(--rule); }
@@ -256,6 +257,9 @@ main { min-width: 0; padding-bottom: 4rem; }
 .arc-body p:not([class]) + p:not([class]) { margin-top: .6rem; }
 .arc-links { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .8rem; }
 .arc-links a { font-family: var(--mono); font-size: .73rem; letter-spacing: -.01em; }
+/* A DOI is one long word. With large text on a phone it ran off the screen and
+   stretched its column, which took whole paragraphs along. */
+.arc-links a, .news-what a, .pub-doi, .vitals dd, .metric-l { overflow-wrap: anywhere; }
 
 .sub-h {
   font-family: var(--mono); font-size: .68rem; letter-spacing: .13em;
