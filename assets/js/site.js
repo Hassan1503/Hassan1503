@@ -57,19 +57,39 @@
 
   /* ── Scroll-spy over the section index ─────────────────── */
   var spyLinks = $$('[data-spy] a[href^="#"]');
-  if (spyLinks.length && 'IntersectionObserver' in window) {
-    var targets = spyLinks
-      .map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
-      .filter(Boolean);
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        spyLinks.forEach(function (a) {
-          a.classList.toggle('is-current', a.getAttribute('href') === '#' + en.target.id);
-        });
+  var spied = spyLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  if (spyLinks.length && spied.every(Boolean)) {
+    var landing = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var spyQueued = false;
+    var spy = function () {
+      spyQueued = false;
+      var view = window.innerHeight;
+      var left = document.documentElement.scrollHeight - view - window.pageYOffset;
+      // A section is current once its top passes a line a third of the way down
+      // the window. Over the last stretch of the page the line drops to the
+      // bottom edge, because the final sections are too short to reach it.
+      var line = Math.max(view / 3, view - left);
+      var now = -1;
+      spied.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) now = i; });
+      // Where a followed link has landed, that link is the current one, even if
+      // its section is so short that the next is already past the line.
+      spied.forEach(function (s, i) {
+        if (spyLinks[i].getAttribute('href') !== window.location.hash) return;
+        var gap = s.getBoundingClientRect().top - landing;
+        if (Math.abs(gap) < 16 || (left < 2 && gap > 0)) now = i;
       });
-    }, { rootMargin: '-28% 0px -62% 0px', threshold: 0 });
-    targets.forEach(function (t) { spy.observe(t); });
+      spyLinks.forEach(function (a, i) { a.classList.toggle('is-current', i === now); });
+    };
+    var queueSpy = function () {
+      if (spyQueued) return;
+      spyQueued = true;
+      window.requestAnimationFrame(spy);
+    };
+    // hashchange: following a link at the very end of the page scrolls nothing.
+    ['scroll', 'resize', 'load', 'hashchange'].forEach(function (t) {
+      window.addEventListener(t, queueSpy, { passive: true });
+    });
+    queueSpy();
   }
 
   /* ── Reveal on scroll (opt-in via .reveal) ─────────────── */
