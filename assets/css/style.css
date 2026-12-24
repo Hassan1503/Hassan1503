@@ -156,7 +156,8 @@ html[data-theme="dark"] .theme-toggle .i-sun  { display: inline; }
 main { min-width: 0; padding-bottom: 4rem; }
 
 /* ── Masthead ───────────────────────────────────────────────── */
-.masthead { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(1.8rem, 4vw, 2.6rem); }
+/* Kept tight so the newest News card fits on the first screen of a laptop. */
+.masthead { padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(1.2rem, 2.5vw, 1.6rem); }
 .eyebrow {
   font-family: var(--mono); font-size: .735rem; letter-spacing: .12em;
   text-transform: uppercase; color: var(--ink-3); margin-bottom: 1.1rem;
@@ -301,19 +302,20 @@ main { min-width: 0; padding-bottom: 4rem; }
 }
 
 /* ── News ───────────────────────────────────────────────────── */
+#news { padding-top: clamp(1.6rem, 3vw, 2rem); }
 /* The newest item sits in a card; the rest are short rows, each with a type
    tag, a bold headline and a link to its source or its part of the page. */
 .news-lead {
   border: 1px solid var(--rule); border-left: 3px solid var(--accent);
   background: var(--card); border-radius: var(--radius);
-  padding: 1.1rem 1.25rem; margin-bottom: .5rem;
+  padding: 1rem 1.25rem; margin-bottom: .5rem;
 }
 .news-meta { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; }
 .news-h {
   font-family: var(--serif); font-size: 1.35rem; font-weight: 500; line-height: 1.3;
-  color: var(--ink); margin: .4rem 0 .3rem;
+  color: var(--ink); margin: .3rem 0 .25rem;
 }
-.news-lead .news-what { margin-bottom: .5rem; }
+.news-lead .news-what { margin-bottom: .4rem; }
 .news-new { font-family: var(--mono); font-size: .68rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
 .news-tag {
   justify-self: start; align-self: baseline;
