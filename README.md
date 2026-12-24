@@ -14,8 +14,9 @@ developed automated screening for **congenital heart disease** from heart sounds
 on inexpensive stethoscopes in settings where echocardiography is out of reach.
 
 I am advised by [Dr. Rishikesan Kamaleswaran](https://scholars.duke.edu/person/rishikesan.kamaleswaran)
-and supported by an ECE Departmental Fellowship. Before Duke I read for an MSc in Digital Health at
-the University of Bristol on a Think Big Postgraduate Scholarship.
+and supported by an ECE Departmental Fellowship. I lead an eight-member team building a
+time series–language foundation model for clinical prediction and generation. Before Duke I read for
+an MSc in Digital Health at the University of Bristol on a Think Big Postgraduate Scholarship.
 
 ## Research
 
@@ -25,7 +26,7 @@ left something behind that other people can use — a model, a toolbox, a datase
 
 | | | |
 |:--|:--|:--|
-| **2025 — present** | **Model** · CardioFM | A self-supervised foundation model learning a joint ECG–PPG representation with cross-modal attention and a vector-quantised tokeniser, pretrained on multi-site hospital recordings. I designed the architecture, built the distributed multi-GPU pipeline, and lead the eight-member team. Under review. <br>*Kamaleswaran Lab, Duke University* |
+| **2025 — present** | **Model** · CardioFM | A self-supervised foundation model learning a joint ECG–PPG representation with cross-modal attention and a vector-quantised tokeniser, pretrained on multi-site hospital recordings. I designed the architecture and built the distributed multi-GPU pipeline. Under review. <br>*Kamaleswaran Lab, Duke University* |
 | **2024 — present** | **Toolbox** · Multimodal Physiology Toolbox | Cardiorespiratory physiomarkers from ECG, PPG, respiratory and arterial pressure waveforms. I cut extraction time ~70% on long recordings with multithreaded parallel execution and built the [web application](https://mpt.kamaleswaran.com/) that exports 200+ physiomarkers. Registered as a Duke technology (Ref. T-008998). <br>*Kamaleswaran Lab, Duke University* |
 | **2022 — 2025** | **Data** · Paediatric congenital heart disease from heart sounds | Leading a two-member clinical team, I designed the protocol and gathered 3,000+ simultaneous ECG and phonocardiogram recordings from ~700 patients across two hospitals. It supported a transformer 1D-CNN built on data from 484 patients (0.92 accuracy, 0.96 AUC), a five-second minimum-segment result (93.7%), and a feature-fusion model on 751 subjects. <br>*BIMS Lab, United International University* |
 | **2019 — 2021** | **Device** · A wearable ECG for continuous monitoring | A three-lead belt streaming over Wi-Fi, with interval analysis and a live companion app. I designed the analog front-end. The project grew out of my BSc thesis and was a finalist in the IEEE Region 10 Humanitarian Technology Project Competition. <br>*TnR Lab, North South University* |
