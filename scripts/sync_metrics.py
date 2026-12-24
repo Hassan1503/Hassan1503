@@ -5,7 +5,7 @@ assets/data/scholar.json is the source. The site reads it at runtime, but the
 numbers also sit in the markup so that a visitor without JavaScript — and the
 GitHub profile, which runs none — still sees current figures:
 
-  index.html   the four [data-metric] cards
+  index.html   the four [data-metric] cards and the date below them
   README.md    the table inside the SCHOLAR markers, if the profile still carries
                them — the metrics block is optional there and may be removed
 
@@ -58,6 +58,10 @@ def sync_page(v: dict) -> bool:
         if hits != 1:
             sys.exit("index.html: expected exactly one [data-metric=\"%s\"] card, found %d"
                      % (key, hits))
+    text, hits = re.subn(r'(id="scholar-stamp">)[^<]*(</span>)',
+                         lambda m: m.group(1) + v["updated"] + m.group(2), text)
+    if hits != 1:
+        sys.exit("index.html: expected exactly one #scholar-stamp date, found %d" % hits)
     if text == before:
         return False
     PAGE.write_text(text, encoding="utf-8")
@@ -72,8 +76,7 @@ def sync_profile(v: dict) -> bool:
         "| **%d** | **%d** | **%d** | **%d** |" % (
             v["citations"], v["h_index"], v["i10_index"], v["publications"]),
         "",
-        "<sub>Google Scholar, %s. Refreshed daily by a scheduled workflow in this "
-        "repository.</sub>" % v["updated"],
+        "<sub>Google Scholar, %s.</sub>" % v["updated"],
     ])
     pattern = re.compile(r"(<!-- SCHOLAR:START -->).*?(<!-- SCHOLAR:END -->)", re.S)
     if not pattern.search(text):

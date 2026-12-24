@@ -305,11 +305,7 @@
     });
 
     var stamp = $('#scholar-stamp');
-    if (stamp && data.updated) {
-      stamp.textContent = data.updated;
-      var wrap = $('#scholar-note');
-      if (wrap) wrap.hidden = false;
-    }
+    if (stamp && data.updated) stamp.textContent = data.updated;
   }
 
   if (window.fetch) {

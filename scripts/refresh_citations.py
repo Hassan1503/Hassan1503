@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Carry per-paper "Cited by" counts from scholar.json into publications.json.
 
-assets/data/scholar.json is refreshed daily from the public Google Scholar
-profile, but it holds Scholar's own titles and venues. assets/data/publications.json
+assets/data/scholar.json comes from the public Google Scholar profile, but it
+holds Scholar's own titles and venues. assets/data/publications.json
 is the curated record the site and the profile README are both generated from.
 Without this step the four headline metrics moved every day while every
 per-paper count stayed frozen at whatever was committed, so README.md

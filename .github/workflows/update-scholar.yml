@@ -4,10 +4,10 @@ name: Update Google Scholar metrics
 # Runs daily, on demand, and whenever the fetch script or this workflow
 # changes on any branch (so a PR can validate real data before merging).
 #
-# Daily rather than weekly because Google refuses roughly half the requests
-# that come from datacenter IPs. A blocked run keeps the last good data and
-# exits clean, so seven attempts a week turn an unreliable fetch into numbers
-# that are almost never more than a day or two behind.
+# Daily rather than weekly because Google refuses most requests that come from
+# datacenter IPs: 30 of the 40 runs up to 24 December 2026. A blocked run keeps
+# the last good data and exits clean, so the numbers can be more than a week
+# old. The page shows their date and must not promise a daily refresh.
 
 on:
   schedule:
