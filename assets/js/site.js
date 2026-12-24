@@ -41,35 +41,127 @@
   }
 
   /* ── Mobile navigation ─────────────────────────────────── */
-  var nav = $('#nav'), navToggle = $('#nav-toggle');
-  if (navToggle && nav) {
-    navToggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
+  var bar = $('.topbar'), nav = $('#nav'), navToggle = $('#nav-toggle');
+  if (bar && nav && navToggle) {
+    var menuOpen = function () { return nav.classList.contains('is-open'); };
+    var setMenu = function (open) {
+      nav.classList.toggle('is-open', open);
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) return;
+      // The bar is taller than usual when large text wraps it onto two lines.
+      nav.style.setProperty('--bar', bar.clientHeight + 'px');
+      nav.scrollTop = 0;
+    };
+    navToggle.addEventListener('click', function () { setMenu(!menuOpen()); });
+    // The menu covers part of the page, so following a link, tapping or tabbing
+    // outside the bar, and Escape all close it.
+    bar.addEventListener('click', function (e) {
+      if (menuOpen() && e.target.closest('a')) setMenu(false);
     });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      }
+    // Not click: iPhones may not send one for a tap on plain text.
+    document.addEventListener('pointerdown', function (e) {
+      if (menuOpen() && !bar.contains(e.target)) setMenu(false);
+    });
+    bar.addEventListener('focusout', function (e) {
+      if (menuOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !menuOpen()) return;
+      setMenu(false);
+      navToggle.focus();
     });
   }
 
   /* ── Scroll-spy over the section index ─────────────────── */
   var spyLinks = $$('[data-spy] a[href^="#"]');
-  if (spyLinks.length && 'IntersectionObserver' in window) {
-    var targets = spyLinks
-      .map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
-      .filter(Boolean);
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        spyLinks.forEach(function (a) {
-          a.classList.toggle('is-current', a.getAttribute('href') === '#' + en.target.id);
-        });
+  var spyIds = spyLinks.map(function (a) { return a.getAttribute('href'); });
+  var spied = spyIds.map(function (id) { return document.getElementById(id.slice(1)); });
+  if (spied.length && spied.every(Boolean)) {
+    var landing = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var followed = -1;       // the link last followed, for as long as it applies
+    var arrivedAt = 0;       // the scroll position where it put the page
+    var jumping = false;     // the page is still on its way there
+    var byHand = false;      // and the visitor is scrolling or pressing keys too
+    var jumpTimer = 0, jumpBy = 0, spyQueued = false;
+
+    var pageEnd = function () { return document.documentElement.scrollHeight - window.innerHeight; };
+    var landingOf = function (s) { return s.getBoundingClientRect().top + window.pageYOffset - landing; };
+
+    // The section the scroll position points at. Each takes over shortly before
+    // its heading reaches the top of the window. In a tall window the last few
+    // never get there, or only just, so they share out the scrolling that is left.
+    var sectionHere = function () {
+      var y = window.pageYOffset, end = pageEnd(), stops = spied.map(landingOf);
+      var count = stops.length, last = stops[count - 1], from = 0, sharing = 0, before = 0, here = -1;
+      stops.forEach(function (stop, i) {
+        if (stop <= end - 150 * (count - 1 - i)) { from = stop; sharing = i + 1; }
       });
-    }, { rootMargin: '-28% 0px -62% 0px', threshold: 0 });
-    targets.forEach(function (t) { spy.observe(t); });
+      stops.forEach(function (stop, i) {
+        if (i >= sharing) stop = from + (stop - from) * (end - from) / (last - from);
+        if (y >= stop - Math.min(window.innerHeight / 4, (stop - before) / 2)) here = i;
+        before = stop;
+      });
+      return here;
+    };
+    var mark = function (now) {
+      spyLinks.forEach(function (a, i) { a.classList.toggle('is-current', i === now); });
+    };
+    var update = function () {
+      spyQueued = false;
+      if (jumping && !byHand) return;
+      var here = sectionHere();
+      // On arrival a followed link keeps the highlight until the position agrees
+      // with it, or the visitor has scrolled well past it.
+      if (!jumping && (here <= followed || window.pageYOffset > arrivedAt + 100)) followed = -1;
+      mark(jumping || followed < 0 ? here : followed);
+    };
+    var atFollowed = function () {
+      return Math.abs(Math.min(landingOf(spied[followed]), pageEnd()) - window.pageYOffset) < 16;
+    };
+    // The jump has arrived, or something cut it short.
+    var arrive = function () {
+      window.clearTimeout(jumpTimer);
+      jumping = false;
+      arrivedAt = window.pageYOffset;
+      if (followed >= 0 && !atFollowed()) followed = -1;
+      update();
+    };
+    var arriveIn = function (ms) {
+      window.clearTimeout(jumpTimer);
+      jumpTimer = window.setTimeout(arrive, Math.min(ms, jumpBy - Date.now()));
+    };
+    var jump = function (hash) {
+      followed = spyIds.indexOf(hash);
+      jumping = followed >= 0 && !atFollowed();
+      byHand = false;
+      jumpBy = Date.now() + 3000;      // longer than any jump takes
+      if (jumping) arriveIn(1000);     // time for the page to start moving
+      else arrive();
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      jump(a.getAttribute('href'));
+      if (jumping) mark(followed);
+    });
+    ['hashchange', 'load'].forEach(function (t) {
+      window.addEventListener(t, function () { jump(window.location.hash); });
+    });
+    ['scroll', 'resize'].forEach(function (t) {
+      window.addEventListener(t, function () {
+        if (jumping && atFollowed()) arrive();
+        else if (jumping) arriveIn(400);     // stopped short, unless it scrolls again
+        if (spyQueued) return;
+        spyQueued = true;
+        window.requestAnimationFrame(update);
+      }, { passive: true });
+    });
+    // These may or may not stop a jump that is under way. Follow the position
+    // until the page comes to rest, there or somewhere else.
+    ['wheel', 'touchmove', 'keydown'].forEach(function (t) {
+      window.addEventListener(t, function () { byHand = jumping; }, { passive: true });
+    });
+    jump(window.location.hash);
   }
 
   /* ── Reveal on scroll (opt-in via .reveal) ─────────────── */
@@ -164,21 +256,12 @@
 
   /* ── Google Scholar overlay ────────────────────────────────
      assets/data/scholar.json is refreshed daily by a GitHub Action.
-     When present it supersedes the numbers written into the HTML. */
-  function norm(s) {
-    return String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-  }
+     When present it supersedes the numbers written into the HTML.
+     Titles are matched exactly as scripts/refresh_citations.py does it, so the
+     page and the README show the same counts. */
   function tokens(s) {
-    var EXPAND = { chd: 'congenital heart disease', pcg: 'phonocardiogram', ecg: 'electrocardiogram' };
-    var STOP = { a:1, an:1, and:1, the:1, of:1, for:1, from:1, by:1, in:1, on:1, to:1, using:1, with:1, via:1, based:1 };
-    var out = {};
-    norm(s).split(' ').forEach(function (w) {
-      (EXPAND[w] ? EXPAND[w].split(' ') : [w]).forEach(function (x) {
-        if (!x || STOP[x]) return;
-        if (x.length > 3 && x.slice(-1) === 's') x = x.slice(0, -1);
-        out[x] = 1;
-      });
-    });
+    var out = Object.create(null);
+    String(s || '').toLowerCase().split(/[^a-z0-9]+/).forEach(function (w) { if (w) out[w] = 1; });
     return out;
   }
   function similarity(a, b) {
@@ -203,22 +286,21 @@
       }
     });
 
-    (data.publications || []).forEach(function (sp) {
-      if (typeof sp.cited_by !== 'number') return;
+    items.forEach(function (li) {
+      var title = li.getAttribute('data-title') || (li.querySelector('.pub-title') || {}).textContent;
+      var badge = li.querySelector('[data-cites]');
       var best = null, score = 0;
-      items.forEach(function (li) {
-        var t = li.getAttribute('data-title') || (li.querySelector('.pub-title') || {}).textContent;
-        var s = similarity(t, sp.title);
-        if (s > score) { score = s; best = li; }
+      // Scholar can list a preprint and its published version separately. The
+      // closest title counts, or the first of equals.
+      (data.publications || []).forEach(function (sp) {
+        if (typeof sp.cited_by !== 'number') return;
+        var s = similarity(title, sp.title);
+        if (s > score) { score = s; best = sp.cited_by; }
       });
-      if (best && score >= 0.6) {
-        var badge = best.querySelector('[data-cites]');
-        if (badge) {
-          // An uncited paper carries no badge; a "0 citations" tag is noise.
-          badge.textContent = sp.cited_by === 1 ? '1 citation' : sp.cited_by + ' citations';
-          badge.hidden = sp.cited_by < 1;
-        }
-      }
+      if (!badge || score < 0.6) return;
+      // An uncited paper carries no badge; a "0 citations" tag is noise.
+      badge.textContent = best === 1 ? '1 citation' : best + ' citations';
+      badge.hidden = best < 1;
     });
 
     var stamp = $('#scholar-stamp');

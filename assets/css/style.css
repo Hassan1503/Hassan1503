@@ -69,20 +69,22 @@ b, strong { font-weight: 600; color: var(--ink); }
 [hidden] { display: none !important; }
 
 .skip {
-  position: absolute; top: -60px; left: 1rem; z-index: 60;
+  position: absolute; top: 0; left: 1rem; z-index: 60; transform: translateY(-110%);
   background: var(--accent); color: var(--paper); padding: .6rem 1.1rem;
   border-radius: var(--radius); font-size: .9rem; font-weight: 500;
 }
-.skip:focus { top: .75rem; text-decoration: none; }
+.skip:focus { top: .75rem; transform: none; text-decoration: none; }
 
 /* ── Top bar ────────────────────────────────────────────────── */
 .topbar {
   position: sticky; top: 0; z-index: 50;
   background: var(--paper);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--rule);
+}
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .topbar { background: color-mix(in srgb, var(--paper) 88%, transparent); }
 }
 .topbar-in {
   max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.5rem);
@@ -106,6 +108,7 @@ b, strong { font-weight: 600; color: var(--ink); }
   transition: color .2s, border-color .2s;
 }
 .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+html:not(.js) .theme-toggle { display: none; }
 .theme-toggle .i-sun { display: none; }
 html[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 html[data-theme="dark"] .theme-toggle .i-sun  { display: inline; }
@@ -246,8 +249,11 @@ main { min-width: 0; padding-bottom: 4rem; }
   letter-spacing: -.014em; line-height: 1.25; margin-bottom: .22rem;
 }
 .arc-where { font-size: .875rem; color: var(--ink-3); margin-bottom: .65rem; }
-.arc-body p { font-size: .925rem; color: var(--ink-2); max-width: 66ch; }
-.arc-body p + p { margin-top: .6rem; }
+/* Size, colour and spacing go to plain paragraphs only. Written as ".arc-body p"
+   they outranked the single-class label rules above and undid them. */
+.arc-body p, .threads p { max-width: 66ch; }
+.arc-body p:not([class]) { font-size: .925rem; color: var(--ink-2); }
+.arc-body p:not([class]) + p:not([class]) { margin-top: .6rem; }
 .arc-links { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .8rem; }
 .arc-links a { font-family: var(--mono); font-size: .73rem; letter-spacing: -.01em; }
 
@@ -263,7 +269,7 @@ main { min-width: 0; padding-bottom: 4rem; }
   font-family: var(--serif); font-size: 1.05rem; font-weight: 600;
   letter-spacing: -.01em; margin-bottom: .16rem;
 }
-.threads p { font-size: .9rem; color: var(--ink-2); max-width: 66ch; }
+.threads p:not([class]) { font-size: .9rem; color: var(--ink-2); }
 .threads .arc-where { margin-bottom: .4rem; }
 
 /* ── News ───────────────────────────────────────────────────── */
@@ -404,17 +410,34 @@ main { min-width: 0; padding-bottom: 4rem; }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
 /* ── Responsive ─────────────────────────────────────────────── */
-@media (max-width: 760px) {
-  .nav-toggle { display: inline-flex; }
-  .theme-toggle { order: 3; }
-  .nav {
-    order: 4; flex-basis: 100%; flex-direction: column; gap: 0; margin-left: 0;
-    max-height: 0; overflow: hidden; visibility: hidden;
-    transition: max-height .28s ease, visibility .28s;
+/* The name, seven links and theme button need about 925px on one line, so the
+   links fold into a menu before that. In em (976px at the usual text size), so
+   the switch comes sooner for visitors who have set larger text. */
+@media (max-width: 61em) {
+  .topbar-in, .nav { flex-wrap: wrap; }
+  .js .nav-toggle { display: inline-flex; }
+  /* The menu hangs below the bar, outside the page flow. Inside it, closing the
+     menu shortened the page in the middle of a jump and the heading ended up
+     above the top of the screen. */
+  .js .nav {
+    position: absolute; top: 100%; left: 0; right: 0; flex-flow: column; gap: 0;
+    max-height: calc(100vh - var(--bar, 56px)); overflow-y: auto;
+    padding: .3rem clamp(1.1rem, 4vw, 2.5rem) .6rem;
+    background: var(--paper); border-bottom: 1px solid var(--rule);
+    visibility: hidden; opacity: 0; transition: opacity .18s ease, visibility .18s;
   }
-  .nav.is-open { max-height: 320px; visibility: visible; padding-bottom: .6rem; }
-  .nav a { padding: .55rem .2rem; font-size: .95rem; }
-  .topbar-in { flex-wrap: wrap; }
+  /* Tested for, not just written second: next to var(), a unit the browser does
+     not know cancels the line above as well. */
+  @supports (height: 100dvh) {
+    .js .nav { max-height: calc(100dvh - var(--bar, 56px)); }
+  }
+  .js .nav.is-open { visibility: visible; opacity: 1; }
+  .js .nav a { padding: .55rem .2rem; font-size: .95rem; }
+  /* Only script can open the menu. Without it the links wrap inside the bar,
+     which then scrolls away instead of covering the page. */
+  html:not(.js) .topbar { position: static; }
+}
+@media (max-width: 760px) {
   .pub, .entries > li, .awards li, .arc > li, .news > li { grid-template-columns: 1fr; gap: .25rem; }
   .pub-year, .entry-when, .award-y, .arc-when { padding-top: 0; }
   .contact li { grid-template-columns: 1fr; }
@@ -439,11 +462,14 @@ main { min-width: 0; padding-bottom: 4rem; }
     --rule: #bbb; --rule-2: #999;
     --accent: #000; --accent-2: #000; --accent-sf: transparent;
   }
-  .topbar, .rail, .filters, .theme-toggle, #toast, .pub-act, .btn-s { display: none !important; }
+  .skip, .topbar, .rail, .filters, .theme-toggle, #toast, .pub-act, .btn-s { display: none !important; }
   body { background: #fff; color: #000; font-size: 10.5pt; }
   .shell { display: block; max-width: none; padding: 0; }
-  .sec { padding: 14pt 0; break-inside: avoid; }
-  .pub, .entries > li { break-inside: avoid; }
+  /* Entries stay in one piece; sections may run on. Keeping whole sections
+     together left pages with little or nothing on them. */
+  .sec { padding: 14pt 0; }
+  .sec-h, .sub-h { break-after: avoid; }
+  .metrics, .pub, .entries > li, .arc > li, .threads > li, .news > li, .awards li, .contact li { break-inside: avoid; }
   .js .reveal { opacity: 1; transform: none; }
   .pub-doi::after, .pub-link::after { content: ' (' attr(href) ')'; font-size: 8pt; color: #555; }
   a { color: #000; }

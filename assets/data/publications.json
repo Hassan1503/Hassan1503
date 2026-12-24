@@ -15,6 +15,36 @@
    "key": "hassanuzzaman2026review"
   },
   {
+   "title": "Deep learning and dual-domain fusion of temporal and spectrotemporal SCG for valvular heart disease classification",
+   "authors": "Junseob Kim, Tilendra Choudhary, Md Hassanuzzaman, Rishikesan Kamaleswaran",
+   "year": 2026,
+   "cited_by": 0,
+   "scholarVenue": "",
+   "venueFull": "Biomedical Physics & Engineering Express, vol. 12, no. 6, 065008",
+   "venueShort": "Biomed. Phys. Eng. Express",
+   "kind": "journal",
+   "topics": "scg valvular sensing",
+   "url": "https://doi.org/10.1088/2057-1976/aebb34",
+   "note": "",
+   "key": "kim2026scg",
+   "doi": "10.1088/2057-1976/aebb34"
+  },
+  {
+   "title": "Congenital heart disease classification using phonocardiograms: a scalable screening tool for diverse environments",
+   "authors": "Abdul Jabbar, Ethan Grooby, Jack Crozier, Alexander Gallon, Vivian Pham, Khawza I. Ahmad, Md Hassanuzzaman, Raqibul Mostafa, Ahsan H. Khandoker, Faezeh Marzbanrad",
+   "year": 2026,
+   "cited_by": 0,
+   "scholarVenue": "https://arxiv.org/abs/2503.22773, 2025",
+   "venueFull": "Scientific Reports, vol. 16, 29088",
+   "venueShort": "Sci. Rep.",
+   "kind": "journal",
+   "topics": "chd pcg global-health",
+   "url": "https://doi.org/10.1038/s41598-026-52029-1",
+   "note": "94.1% accuracy on the Bangladesh cohort; >85% from a single auscultation site; 80% on recordings cardiologists deemed non-diagnostic.",
+   "key": "jabbar2026scalable",
+   "doi": "10.1038/s41598-026-52029-1"
+  },
+  {
    "title": "Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories",
    "authors": "Y Yang, M Arora, R Zhang, B Abed, J Kim, T Choudhary, ...",
    "year": 2026,
@@ -30,18 +60,18 @@
   },
   {
    "title": "CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning",
-   "authors": "Md Hassanuzzaman, Tilendra Choudhary, Alasdair Gent, Mihai V. Podgoreanu, Suresh Agarwal, Vijay Krishnamoorthy, Sivasubramanium V. Bhavani, Philip Yang, Annette M. Esper, Rishikesan Kamaleswaran",
+   "authors": "Md Hassanuzzaman, Tilendra Choudhary, Alasdair Gent, Mihai V. Podgoreanu, Suresh Mitu Agarwal, Vijay Krishnamoorthy, Sivasubramanium Bhavani, Philip Yang, Annette Esper, Rishikesan Kamaleswaran",
    "year": 2026,
    "cited_by": 3,
    "scholarVenue": "Research Square, rs. 3. rs-9652631, 2026",
-   "venueFull": "Research Square (preprint rs-9652631)",
+   "venueFull": "Research Square (preprint rs-9652631), version 2",
    "venueShort": "Preprint",
    "kind": "preprint",
    "topics": "foundation-models multimodal",
-   "url": "https://doi.org/10.21203/rs.3.rs-9652631/v1",
+   "url": "https://doi.org/10.21203/rs.3.rs-9652631/v2",
    "note": "",
    "key": "hassanuzzaman2026cardiofm",
-   "doi": "10.21203/rs.3.rs-9652631/v1"
+   "doi": "10.21203/rs.3.rs-9652631/v2"
   },
   {
    "title": "MPT: A Comprehensive Toolbox for Deriving Cardiorespiratory Physiomarkers from Biosignals with LLM-Based Interpretation",
@@ -61,17 +91,18 @@
   },
   {
    "title": "Self-Supervised Representation Learning from Ventilator Waveforms: A Pilot Feasibility Study",
-   "authors": "S Kobara, M Hassanuzzaman, V Krishnamoorthy, T Onuma, ...",
+   "authors": "Seibi Kobara, Md Hassanuzzaman, Vijay Krishnamoorthy, Tetsu Onuma, Mihai V. Podgoreanu, Krista L. Haines, Suresh M. Agarwal, Rishikesan Kamaleswaran",
    "year": 2026,
    "cited_by": 0,
    "scholarVenue": "",
-   "venueFull": "Preprint",
+   "venueFull": "Research Square (preprint rs-11325296)",
    "venueShort": "Preprint",
    "kind": "preprint",
    "topics": "ssl critical-care",
-   "url": "",
+   "url": "https://doi.org/10.21203/rs.3.rs-11325296/v1",
    "note": "",
-   "key": "kobara2026ventilator"
+   "key": "kobara2026ventilator",
+   "doi": "10.21203/rs.3.rs-11325296/v1"
   },
   {
    "title": "MMMuLNet: Multimodal Mutual Deep learning Framework for the Pediatric Congenital Heart Disease Detection",
@@ -133,20 +164,6 @@
    "doi": "10.1002/9781394302864.ch10"
   },
   {
-   "title": "Congenital Heart Disease Classification Using Phonocardiograms: A Scalable Screening Tool for Diverse Environments",
-   "authors": "FM Abdul Jabbar, Ethan Grooby, Jack Crozier, Alexander Gallon, Vivian Pham ...",
-   "year": 2025,
-   "cited_by": 0,
-   "scholarVenue": "https://arxiv.org/abs/2503.22773, 2025",
-   "venueFull": "arXiv:2503.22773",
-   "venueShort": "arXiv",
-   "kind": "preprint",
-   "topics": "chd pcg global-health",
-   "url": "https://arxiv.org/abs/2503.22773",
-   "note": "94.1% accuracy on the Bangladesh cohort; >85% from a single auscultation site; 80% on recordings cardiologists deemed non-diagnostic.",
-   "key": "jabbar2025scalable"
-  },
-  {
    "title": "Skin Cancer Machine Learning Model Tone Bias",
    "authors": "James Pope, Md Hassanuzzaman, William Chapman, Huw Day, Mingmar Sherpa, Omar Emara, Nirmala Adhikari, Ayush Joshi",
    "year": 2024,
@@ -193,7 +210,7 @@
   },
   {
    "title": "Blood Glucose Level Regression for Smartphone PPG Signals Using Machine Learning",
-   "authors": "Tanvir Tazul Islam, Md. Sibbir Ahmed, Md Hassanuzzaman, Syed Athar Bin Amir, Tanzilur Rahman",
+   "authors": "Tanvir Tazul Islam, Md Sajid Ahmed, Md Hassanuzzaman, Syed Athar Bin Amir, Tanzilur Rahman",
    "year": 2021,
    "cited_by": 93,
    "scholarVenue": "Applied Sciences 11 (2), 618, 2021",
