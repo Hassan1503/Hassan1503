@@ -37,7 +37,7 @@ King's College London); and physiological sensing from a smartphone (TnR Lab).
 ## Selected publications
 
 <!-- PUBS:START -->
-Work I led, work with ten or more citations, and work from this year, where the venue is citable — newest first. Citation counts come from Google Scholar.
+Work I led, work with ten or more citations, and work from 2026 onwards, where the venue is citable — newest first. Citation counts come from Google Scholar.
 [Full list of 18, with BibTeX, on the site &rarr;](https://hassan1503.github.io/Hassan1503/#publications)
 
 1. **Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories**  

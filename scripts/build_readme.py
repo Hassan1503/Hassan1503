@@ -22,7 +22,8 @@ PAGE = ROOT / "README.md"
 SELF = "Hassanuzzaman"
 SITE = "https://hassan1503.github.io/Hassan1503/"
 # What earns a place on the profile: work he led, work that has been taken up,
-# and work from the current year. Everything else is one click away on the site.
+# and work from RECENT_FROM onwards. The README names that year, so the sentence
+# stays true after New Year. Everything else is one click away on the site.
 RECENT_FROM = 2026
 WELL_CITED = 10
 
@@ -54,7 +55,7 @@ def is_first_author(p: dict) -> bool:
 
 
 def selected(pubs: list) -> list:
-    """First-authored, well cited, or from the current year — newest first."""
+    """First-authored, well cited, or from RECENT_FROM onwards — newest first."""
     def earns_a_place(p):
         if not p.get("year"):
             return False
@@ -96,8 +97,8 @@ def main() -> int:
         pubs = pubs.get("publications", [])
     chosen = selected(pubs)
 
-    body = ["Work I led, work with ten or more citations, and work from this year, where the venue "
-            "is citable — newest first. Citation counts come from Google Scholar.",
+    body = ["Work I led, work with ten or more citations, and work from %d onwards, where the venue "
+            "is citable — newest first. Citation counts come from Google Scholar." % RECENT_FROM,
             "[Full list of %d, with BibTeX, on the site &rarr;](%s#publications)" % (len(pubs), SITE),
             ""]
     body += [entry(p, i) for i, p in enumerate(chosen, 1)]
