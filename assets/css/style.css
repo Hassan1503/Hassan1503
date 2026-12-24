@@ -250,12 +250,12 @@ main { min-width: 0; padding-bottom: 4rem; }
 .yr-now { font-size: .95rem; color: var(--ink-2); }
 .yr-h { font-size: .8rem; font-weight: 600; color: var(--accent); padding-top: .35rem; margin-bottom: .35rem; }
 
-.yr-project { margin-bottom: .55rem; }
-.yr-project h4 {
+.yr-entry { margin-bottom: .55rem; }
+.yr-entry h4 {
   font-family: var(--serif); font-size: 1.24rem; font-weight: 600;
   letter-spacing: -.014em; line-height: 1.25;
 }
-.yr-project.is-small h4 { font-size: 1.05rem; }
+.yr-entry.is-small h4 { font-size: 1.05rem; }
 .yr-say, .more > p { font-size: .925rem; color: var(--ink-2); max-width: 66ch; }
 .yr-say { margin-top: .25rem; }
 
@@ -290,6 +290,7 @@ main { min-width: 0; padding-bottom: 4rem; }
 .yr-from { display: block; }
 .yr-from [data-cites]::before { content: '\00B7\00A0'; }
 .yr-note { border-top: 1px solid var(--rule); padding-top: .95rem; font-size: .875rem; color: var(--ink-3); }
+.yr-note a { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 
 @container (min-width: 40rem) {
   .years > li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0 1.4rem; }
@@ -495,16 +496,24 @@ main { min-width: 0; padding-bottom: 4rem; }
   /* Entries stay in one piece; sections may run on. Keeping whole sections
      together left pages with little or nothing on them. */
   .sec { padding: 14pt 0; }
-  .sec-h, .yr-h, .yr-project h4, .yr-say, .yr-where { break-after: avoid; }
+  .sec-h, .yr-h, .yr-entry h4, .yr-say, .yr-where { break-after: avoid; }
   .metrics, .pub, .entries > li, .yr-pubs > li, .yr-papers > li, .news > li, .awards li, .contact li { break-inside: avoid; }
   .js .reveal { opacity: 1; transform: none; }
   /* Paper has no button to open a text, so closed ones are printed in full. */
   .more::details-content { content-visibility: visible; }
-  .yr-project { margin-bottom: 10pt; }
+  .yr-entry { margin-bottom: 10pt; }
   /* The year floats beside its entries: as a grid row, a year that did not quite
      fit left the page before it empty. */
   .years > li { display: block; padding-left: 8rem; }
   .yr { float: left; margin-left: -8rem; }
+  /* Firefox ignores break-after: avoid, and does not know avoid-page. There a
+     heading reserves room for its text, so both move to the next page together. */
+  @supports not (break-after: avoid-page) {
+    .years > li:has(.yr-h)::before, .yr-h::after, .yr-entry h4::after { content: ''; display: block; break-inside: avoid; }
+    .years > li:has(.yr-h)::before { height: 11rem; margin-bottom: -11rem; }
+    .yr-h, .yr-entry h4 { break-inside: avoid; }
+    .yr-h::after, .yr-entry h4::after { height: 5rem; margin-bottom: -5rem; }
+  }
   .pub-doi::after, .pub-link::after { content: ' (' attr(href) ')'; font-size: 8pt; color: #555; }
   a { color: #000; }
 }

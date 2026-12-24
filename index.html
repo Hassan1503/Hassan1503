@@ -131,18 +131,20 @@
 
       <!-- Newest first. A project stands under the year it started, a paper under the year it
            came out. The lists between PAPERS markers are written by
-           scripts/build_publications.py; all other text is edited here. -->
+           scripts/build_publications.py; all other text is edited here.
+           "body" and "entry" in the class names matter: without such words Firefox's
+           reader view leaves whole projects out. -->
       <ol class="years">
         <li>
           <h3 class="yr">Now</h3>
-          <div>
+          <div class="yr-body">
             <p class="yr-now">Current work: <b>CardioFM</b> and the <b>MPT toolbox</b>.</p>
           </div>
         </li>
         <li>
           <h3 class="yr">2026</h3>
-          <div>
-            <p class="yr-h">Papers</p>
+          <div class="yr-body">
+            <h4 class="yr-h">Papers<span class="vh"> from 2026</span></h4>
             <ul class="yr-pubs">
               <!-- PAPERS year=2026 -->
               <li><span class="yr-venue">Preprint</span> <a class="yr-title" href="https://doi.org/10.21203/rs.3.rs-9652631/v2" target="_blank" rel="noopener">CardioFM: A Multimodal Foundation Model for Joint ECG and PPG Representation Learning</a> <span class="yr-cites" data-cites>4 citations</span></li>
@@ -155,9 +157,9 @@
         </li>
         <li>
           <h3 class="yr">2025</h3>
-          <div>
+          <div class="yr-body">
             <p class="yr-h">Started</p>
-            <div class="yr-project">
+            <div class="yr-entry">
               <h4>CardioFM, a multimodal foundation model for ECG and PPG</h4>
               <p class="yr-say">Scored highest of six models on <b>13&nbsp;of&nbsp;20</b> clinical tasks, after
               pretraining on <b>500,000+&nbsp;hours</b> of recordings from about 63,000 patients.</p>
@@ -182,7 +184,7 @@
                 </ul>
               </details>
             </div>
-            <p class="yr-h">Papers</p>
+            <h4 class="yr-h">Papers<span class="vh"> from 2025</span></h4>
             <ul class="yr-pubs">
               <!-- PAPERS year=2025 -->
               <li><span class="yr-venue">IEEE Access</span> <a class="yr-title" href="https://doi.org/10.1109/ACCESS.2025.3573870" target="_blank" rel="noopener">Classification of Short-Segment Pediatric Heart Sounds Based on a Transformer-Based Convolutional Neural Network</a> <span class="yr-cites" data-cites>26 citations</span></li>
@@ -193,9 +195,9 @@
         </li>
         <li>
           <h3 class="yr">2024</h3>
-          <div>
+          <div class="yr-body">
             <p class="yr-h">Started</p>
-            <div class="yr-project">
+            <div class="yr-entry">
               <h4>MPT, the Multimodal Physiology Toolbox</h4>
               <p class="yr-say">Exports <b>200+ physiomarkers</b>, and I cut the extraction time by about
               <b>70%</b> on long recordings.</p>
@@ -218,7 +220,7 @@
                 <p class="yr-site"><a href="https://mpt.kamaleswaran.com/" target="_blank" rel="noopener">mpt.kamaleswaran.com</a></p>
               </details>
             </div>
-            <div class="yr-project is-small">
+            <div class="yr-entry is-small">
               <h4>Skin-tone bias in skin-cancer models</h4>
               <p class="yr-say">Disparate impact was <b>0.58</b> on imbalanced and <b>0.68</b> on balanced
               data. The fairness threshold is 0.80.</p>
@@ -237,7 +239,7 @@
                 </ul>
               </details>
             </div>
-            <p class="yr-h">Papers</p>
+            <h4 class="yr-h">Papers<span class="vh"> from 2024</span></h4>
             <ul class="yr-pubs">
               <!-- PAPERS year=2024 -->
               <li><span class="yr-venue">arXiv</span> <a class="yr-title" href="https://doi.org/10.48550/arXiv.2410.06385" target="_blank" rel="noopener">Skin Cancer Machine Learning Model Tone Bias</a> <span class="yr-cites" data-cites>13 citations</span></li>
@@ -247,8 +249,8 @@
         </li>
         <li>
           <h3 class="yr">2023</h3>
-          <div>
-            <p class="yr-h">Papers</p>
+          <div class="yr-body">
+            <h4 class="yr-h">Papers<span class="vh"> from 2023</span></h4>
             <ul class="yr-pubs">
               <!-- PAPERS year=2023 -->
               <li><span class="yr-venue">IEEE EMBC</span> <a class="yr-title" href="https://doi.org/10.1109/EMBC40787.2023.10340370" target="_blank" rel="noopener">Recognition of Pediatric Congenital Heart Diseases by Using Phonocardiogram Signals and Transformer-Based Neural Networks</a> <span class="yr-cites" data-cites>20 citations</span></li>
@@ -259,9 +261,9 @@
         </li>
         <li>
           <h3 class="yr">2022</h3>
-          <div>
+          <div class="yr-body">
             <p class="yr-h">Started</p>
-            <div class="yr-project">
+            <div class="yr-entry">
               <h4>Paediatric congenital heart disease from heart sounds</h4>
               <p class="yr-say">Leading a two-member clinical team, I gathered <b>3,000+ recordings</b>
               from around 700 patients. A model built on data from 484 patients reached
@@ -298,9 +300,9 @@
         </li>
         <li>
           <h3 class="yr">2021</h3>
-          <div>
+          <div class="yr-body">
             <p class="yr-h">Started</p>
-            <div class="yr-project is-small">
+            <div class="yr-entry is-small">
               <h4>Histology and psoriasis image segmentation</h4>
               <p class="yr-say"><b>94%&nbsp;IoU</b> and a 97% F-score for the body and psoriatic plaques, and above
               90% IoU for follicles and glands.</p>
@@ -313,7 +315,7 @@
                 F-score 97%).</p>
               </details>
             </div>
-            <p class="yr-h">Papers</p>
+            <h4 class="yr-h">Papers<span class="vh"> from 2021</span></h4>
             <ul class="yr-pubs">
               <!-- PAPERS year=2021 -->
               <li><span class="yr-venue">Applied Sciences</span> <a class="yr-title" href="https://doi.org/10.3390/app11020618" target="_blank" rel="noopener">Blood Glucose Level Regression for Smartphone PPG Signals Using Machine Learning</a> <span class="yr-cites" data-cites>94 citations</span></li>
@@ -324,15 +326,15 @@
         </li>
         <li>
           <h3 class="yr">2020</h3>
-          <div>
+          <div class="yr-body">
             <p class="yr-now">Work on the wearable ECG and smartphone sensing continued.</p>
           </div>
         </li>
         <li>
           <h3 class="yr">2019</h3>
-          <div>
+          <div class="yr-body">
             <p class="yr-h">Started</p>
-            <div class="yr-project">
+            <div class="yr-entry">
               <h4>A wearable ECG for continuous monitoring</h4>
               <p class="yr-say"><b>Finalist</b> in the IEEE Region&nbsp;10 Humanitarian Technology Project
               Competition. The project grew out of my BSc thesis.</p>
@@ -351,7 +353,7 @@
                 </ul>
               </details>
             </div>
-            <div class="yr-project is-small">
+            <div class="yr-entry is-small">
               <h4>Physiological sensing from a smartphone</h4>
               <p class="yr-say">Estimated blood glucose from a fingertip video with a standard error of
               prediction of <b>17.02&nbsp;mg/dL</b>.</p>
@@ -371,7 +373,7 @@
                 </ul>
               </details>
             </div>
-            <p class="yr-h">Papers</p>
+            <h4 class="yr-h">Papers<span class="vh"> from 2019</span></h4>
             <ul class="yr-pubs">
               <!-- PAPERS year=2019 -->
               <li><span class="yr-venue">IEEE R10-HTC</span> <a class="yr-title" href="https://doi.org/10.1109/R10-HTC47129.2019.9042478" target="_blank" rel="noopener">End to End Solution for Continuous Monitoring and Real-Time Analysis of Vital Signs from ECG Signal</a> <span class="yr-cites" data-cites>8 citations</span></li>
