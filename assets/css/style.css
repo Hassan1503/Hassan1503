@@ -78,7 +78,7 @@ b, strong { font-weight: 600; color: var(--ink); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* A DOI is one long word. With large text on a phone it ran off the screen and
    stretched its column, which took whole paragraphs along. */
-.news-what a, .pub-doi, .vitals dd, .metric-l { overflow-wrap: anywhere; }
+.news-go, .pub-doi, .vitals dd, .metric-l { overflow-wrap: anywhere; }
 
 /* ── Top bar ────────────────────────────────────────────────── */
 .topbar {
@@ -156,7 +156,8 @@ html[data-theme="dark"] .theme-toggle .i-sun  { display: inline; }
 main { min-width: 0; padding-bottom: 4rem; }
 
 /* ── Masthead ───────────────────────────────────────────────── */
-.masthead { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(1.8rem, 4vw, 2.6rem); }
+/* Kept tight so the newest News card fits on the first screen of a laptop. */
+.masthead { padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(1.2rem, 2.5vw, 1.6rem); }
 .eyebrow {
   font-family: var(--mono); font-size: .735rem; letter-spacing: .12em;
   text-transform: uppercase; color: var(--ink-3); margin-bottom: 1.1rem;
@@ -301,15 +302,36 @@ main { min-width: 0; padding-bottom: 4rem; }
 }
 
 /* ── News ───────────────────────────────────────────────────── */
+#news { padding-top: clamp(1.6rem, 3vw, 2rem); }
+/* The newest item sits in a card; the rest are short rows, each with a type
+   tag, a bold headline and a link to its source or its part of the page. */
+.news-lead {
+  border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+  background: var(--card); border-radius: var(--radius);
+  padding: 1rem 1.25rem; margin-bottom: .5rem;
+}
+.news-meta { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; }
+.news-h {
+  font-family: var(--serif); font-size: 1.35rem; font-weight: 500; line-height: 1.3;
+  color: var(--ink); margin: .3rem 0 .25rem;
+}
+.news-lead .news-what { margin-bottom: .4rem; }
+.news-new { font-family: var(--mono); font-size: .68rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.news-tag {
+  justify-self: start; align-self: baseline;
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-sf); padding: .1rem .45rem; border-radius: 2px;
+}
 .news { display: flex; flex-direction: column; }
 .news > li {
-  display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 0 1.1rem;
-  padding: .95rem 0; border-bottom: 1px solid var(--rule);
+  display: grid; grid-template-columns: 5.6rem 5.6rem minmax(0, 1fr); gap: 0 .9rem;
+  align-items: baseline; padding: .8rem 0; border-bottom: 1px solid var(--rule);
 }
 .news > li:last-child { border-bottom: none; }
 .news-when { font-family: var(--mono); font-size: .775rem; color: var(--ink-3); }
 .news-what { font-size: .925rem; color: var(--ink-2); max-width: 66ch; }
-.news-what a { font-family: var(--mono); font-size: .73rem; }
+.news-what b { color: var(--ink); font-weight: 600; }
+.news-go { font-family: var(--mono); font-size: .73rem; }
 
 .muted { color: var(--ink-3); }
 
@@ -466,7 +488,10 @@ main { min-width: 0; padding-bottom: 4rem; }
   html:not(.js) .topbar { position: static; }
 }
 @media (max-width: 760px) {
-  .pub, .entries > li, .awards li, .news > li { grid-template-columns: 1fr; gap: .25rem; }
+  .pub, .entries > li, .awards li { grid-template-columns: 1fr; gap: .25rem; }
+  /* Date and tag share one line above the text. */
+  .news > li { grid-template-columns: auto 1fr; gap: .3rem .6rem; }
+  .news > li .news-what { grid-column: 1 / -1; }
   .pub-year, .entry-when, .award-y { padding-top: 0; }
   .contact li { grid-template-columns: 1fr; }
   .metrics { grid-template-columns: repeat(2, 1fr); }
@@ -497,7 +522,7 @@ main { min-width: 0; padding-bottom: 4rem; }
      together left pages with little or nothing on them. */
   .sec { padding: 14pt 0; }
   .sec-h, .yr-h, .yr-entry h4, .yr-say, .yr-where { break-after: avoid; }
-  .metrics, .pub, .entries > li, .yr-pubs > li, .yr-papers > li, .news > li, .awards li, .contact li { break-inside: avoid; }
+  .metrics, .pub, .entries > li, .yr-pubs > li, .yr-papers > li, .news-lead, .news > li, .awards li, .contact li { break-inside: avoid; }
   .js .reveal { opacity: 1; transform: none; }
   /* Paper has no button to open a text, so closed ones are printed in full. */
   .more::details-content { content-visibility: visible; }
